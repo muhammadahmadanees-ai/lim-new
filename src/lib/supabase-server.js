@@ -39,6 +39,14 @@ const fallbackClient = (serviceKey && anonKey && serviceKey !== anonKey)
     })
   : null;
 
+import { normalizeImageUrl } from './image-url.js';
+
+function normalizeRecord(item) {
+  if (!item || typeof item !== 'object') return item;
+  if (item.img) item.img = normalizeImageUrl(item.img);
+  return item;
+}
+
 async function executeQuery(queryFn) {
   const primaryResult = await queryFn(supabaseServer);
   if (primaryResult.error) {
@@ -47,11 +55,13 @@ async function executeQuery(queryFn) {
       console.warn('⚠️ Primary Supabase key was rejected (' + msg + '). Falling back to NEXT_PUBLIC_SUPABASE_ANON_KEY.');
       const fallbackResult = await queryFn(fallbackClient);
       if (fallbackResult.error) throw fallbackResult.error;
-      return fallbackResult.data || [];
+      const data = fallbackResult.data || [];
+      return Array.isArray(data) ? data.map(normalizeRecord) : normalizeRecord(data);
     }
     throw primaryResult.error;
   }
-  return primaryResult.data || [];
+  const data = primaryResult.data || [];
+  return Array.isArray(data) ? data.map(normalizeRecord) : normalizeRecord(data);
 }
 
 /**

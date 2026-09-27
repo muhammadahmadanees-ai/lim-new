@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import { normalizeImageUrl } from '../lib/image-url.js';
 
 const RecentlyViewed = ({ onOpenProduct }) => {
   const [recent, setRecent] = useState([]);
@@ -9,7 +10,12 @@ const RecentlyViewed = ({ onOpenProduct }) => {
       try {
         const stored = localStorage.getItem('lim_recently_viewed');
         if (stored) {
-          setRecent(JSON.parse(stored));
+          const parsed = JSON.parse(stored);
+          const normalized = (Array.isArray(parsed) ? parsed : []).map((item) => ({
+            ...item,
+            img: normalizeImageUrl(item.img),
+          }));
+          setRecent(normalized);
         }
       } catch (e) {}
     };

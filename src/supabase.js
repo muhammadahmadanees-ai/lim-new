@@ -1,9 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
+import { normalizeImageUrl } from './lib/image-url.js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+const normalizeRow = (row) => {
+  if (!row || typeof row !== 'object') return row;
+  if (row.img) row.img = normalizeImageUrl(row.img);
+  return row;
+};
 
 // In-memory cache to make loading collections and products instant
 const cache = {
@@ -37,13 +44,13 @@ export const prefetchData = async () => {
       ]);
 
       if (colsRes.data) {
-        cache.collections = colsRes.data;
+        cache.collections = colsRes.data.map(normalizeRow);
       }
 
       if (prodsRes.data) {
         const grouped = {};
         const byId = {};
-        prodsRes.data.forEach(prod => {
+        prodsRes.data.map(normalizeRow).forEach(prod => {
           const colId = prod.collection_id;
           if (colId) {
             if (!grouped[colId]) grouped[colId] = [];
