@@ -21,8 +21,6 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+*.sw?
 .agents/
-.next/
-.system_check_live.js
-verify_routes.cjs
 
