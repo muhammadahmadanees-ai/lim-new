@@ -116,43 +116,15 @@ const HomeClient = ({ initialCollections, initialProducts, initialSizes, initial
       observer.observe(el);
     });
 
-    // Handle initial section from prop or URL pathname
-    const sectionToScroll = initialSection || (
-      typeof window !== 'undefined'
-        ? ['collections', 'visualizer', 'faq', 'contact'].find(s => window.location.pathname === `/${s}`)
-        : null
-    );
-    if (sectionToScroll) {
+    // Handle initial section only when explicitly passed via prop (e.g. /faq, /contact, /room-visualizer)
+    if (initialSection) {
       setTimeout(() => {
-        const targetEl = document.getElementById(sectionToScroll);
+        const targetEl = document.getElementById(initialSection);
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 150);
     }
-
-    // Convert legacy hash scrolling (e.g. /#visualizer) into clean path without '#'
-    const handleHash = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        const targetId = hash.replace('#', '');
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) {
-          setTimeout(() => {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            // Clean up the hash to clean URL
-            if (['collections', 'visualizer', 'faq', 'contact'].includes(targetId)) {
-              window.history.replaceState(null, '', `/${targetId}`);
-            } else {
-              window.history.replaceState(null, '', window.location.pathname);
-            }
-          }, 150);
-        }
-      }
-    };
-
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
 
     // Handle browser back/forward buttons
     const handlePopState = () => {
@@ -160,24 +132,14 @@ const HomeClient = ({ initialCollections, initialProducts, initialSizes, initial
       if (path === '/' || path === '/collections') {
         setSelectedCollection(null);
       }
-      const section = ['collections', 'visualizer', 'faq', 'contact'].find(s => path === `/${s}`);
-      if (section) {
-        const targetEl = document.getElementById(section);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      } else if (path === '/') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
     };
     window.addEventListener('popstate', handlePopState);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('hashchange', handleHash);
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [selectedCollection, initialSection]);
+  }, [initialSection]);
 
   const handleResetToHome = () => {
     setSelectedCollection(null);

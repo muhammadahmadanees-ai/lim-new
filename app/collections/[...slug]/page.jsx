@@ -470,38 +470,37 @@ export default async function CollectionCatchAllPage({ params }) {
                           >
                             <h3
                               style={{
-                                margin: 0,
-                                fontWeight: 'bold',
-                                width: '100%',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                fontSize: '1.2rem',
-                                textAlign: 'left',
-                                lineHeight: '1.2',
-                              }}
-                            >
-                              {prodName}
-                            </h3>
-                            {prodRefcode && (
-                              <span className="ref-code" style={{ fontWeight: 'normal' }}>
-                                {prodRefcode}
-                              </span>
-                            )}
-                          </div>
-                          <p className="card-desc" style={{ marginTop: '0.4rem' }}>
-                            {prodDesc}
-                          </p>
-                          <span className="link view-details-btn">
-                            View Details <span className="arrow-icon">&rarr;</span>
-                          </span>
+                              margin: 0,
+                              fontWeight: 'bold',
+                              width: '100%',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              fontSize: '1.2rem',
+                              textAlign: 'left',
+                              lineHeight: '1.2',
+                            }}
+                          >
+                            {prodName}
+                          </h3>
+                          {prodRefcode && (
+                            <span className="ref-code" style={{ fontWeight: 'normal' }}>
+                              {prodRefcode}
+                            </span>
+                          )}
                         </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )
-            )}
+                        <p className="card-desc" style={{ marginTop: '0.4rem' }}>
+                          {prodDesc}
+                        </p>
+                        <span className="link view-details-btn">
+                          View Details <span className="arrow-icon">&rarr;</span>
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
 
             {/* ── Back button ── */}
             <div style={{ textAlign: 'center', marginTop: '2rem' }}>

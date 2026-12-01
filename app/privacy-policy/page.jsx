@@ -45,10 +45,10 @@ export default function PrivacyPolicyPage() {
             <nav>
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
-                <li><Link href="/#collections">Collections</Link></li>
-                <li><Link href="/#visualizer">Visualizer</Link></li>
-                <li><Link href="/#faq">FAQ</Link></li>
-                <li><Link href="/#contact">Contact</Link></li>
+                <li><Link href="/collections">Collections</Link></li>
+                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/faq">FAQ</Link></li>
+                <li><Link href="/contact">Contact</Link></li>
               </ul>
             </nav>
           </div>

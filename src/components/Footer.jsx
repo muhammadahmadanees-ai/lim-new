@@ -16,6 +16,12 @@ const Footer = () => {
           <p>&copy; 2026 LIM Factory. All rights reserved.</p>
         </div>
         <div className="footer-links">
+          <Link href="/collections">Collections</Link>
+          <Link href="/terrazzo-tiles-pakistan">Terrazzo Tiles Pakistan</Link>
+          <Link href="/terrazzo-tiles-punjab">Punjab</Link>
+          <Link href="/terrazzo-tiles-lahore">Lahore</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-of-service">Terms of Service</Link>
           <a href="https://www.instagram.com/terrazzobylimfactory" target="_blank" rel="noreferrer">Instagram</a>

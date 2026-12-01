@@ -17,7 +17,6 @@ const Navbar = ({ onOrderSamples, onToggleDrawer, onOpenSearch, onNavigate }) =>
     if (el) {
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.pushState(null, '', path);
     }
   };
 
@@ -64,7 +63,8 @@ const Navbar = ({ onOrderSamples, onToggleDrawer, onOpenSearch, onNavigate }) =>
           <ul className="nav-links pc-only-flex">
             <li><Link href="/" id="nav-home-btn" onClick={(e) => handleNavClick(e, '/', '')}>Home</Link></li>
             <li><Link href="/collections" onClick={(e) => handleNavClick(e, '/collections', 'collections')}>Collections</Link></li>
-            <li><Link href="/visualizer" onClick={(e) => handleNavClick(e, '/visualizer', 'visualizer')}>Visualizer</Link></li>
+            <li><Link href="/room-visualizer">Visualizer</Link></li>
+            <li><Link href="/about">About</Link></li>
             <li><Link href="/faq" onClick={(e) => handleNavClick(e, '/faq', 'faq')}>FAQ</Link></li>
             <li><Link href="/contact" onClick={(e) => handleNavClick(e, '/contact', 'contact')}>Contact</Link></li>
           </ul>

@@ -1,7 +1,6 @@
 /**
- * Helper to normalize image URLs pointing to Supabase storage.
- * If an image URL contains a legacy/defunct Supabase project hostname,
- * it replaces it with the currently active Supabase host.
+ * Helper to normalize image URLs pointing to Supabase storage
+ * and generate responsive WebP/AVIF srcset strings.
  */
 export function normalizeImageUrl(url) {
   if (!url || typeof url !== 'string') return url;
@@ -14,4 +13,16 @@ export function normalizeImageUrl(url) {
   } catch (e) {
     return url;
   }
+}
+
+/**
+ * Given a base optimized image URL (e.g. .../cream-terrazzo-tile-800.webp),
+ * returns responsive 400w / 800w / 1600w srcset if it follows the dimension naming convention.
+ */
+export function getResponsiveSrcSet(url) {
+  if (!url || typeof url !== 'string') return undefined;
+  const match = url.match(/^(.*)-(400|800|1600)\.(webp|avif)(\?.*)?$/i);
+  if (!match) return undefined;
+  const [, prefix, , ext, query = ''] = match;
+  return `${prefix}-400.${ext}${query} 400w, ${prefix}-800.${ext}${query} 800w, ${prefix}-1600.${ext}${query} 1600w`;
 }

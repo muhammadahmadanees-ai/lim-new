@@ -1,23 +1,56 @@
 const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
-  : 'kagimdnkyqfduhcbkceo.supabase.co';
+  : 'wgthxkqhjaxjccmeitwt.supabase.co';
+
+const allowedSupabaseHosts = Array.from(
+  new Set([
+    supabaseHostname,
+    'wgthxkqhjaxjccmeitwt.supabase.co',
+    'kagimdnkyqfduhcbkceo.supabase.co',
+    'wqkdkypfpgvubxfzokmg.supabase.co',
+  ])
+);
 
 const nextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 31536000,
     remotePatterns: [
-      {
+      ...allowedSupabaseHosts.map((hostname) => ({
         protocol: 'https',
-        hostname: supabaseHostname,
+        hostname,
         pathname: '/storage/v1/object/public/**',
-      },
+      })),
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
     ],
-    // Enable Next.js Image Optimization to proxy and cache remote Supabase images at edge
-    unoptimized: false,
+    // Serve pre-optimized WebP/AVIF directly from Supabase CDN without /_next/image proxy timeouts
+    unoptimized: true,
+  },
+
+  // Permanent 301 redirects for canonical host, singular /collection, and /visualizer
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'limfactory.co' }],
+        destination: 'https://www.limfactory.co/:path*',
+        permanent: true,
+      },
+      {
+        source: '/collection/:path*',
+        destination: '/collections/:path*',
+        permanent: true,
+      },
+      {
+        source: '/visualizer',
+        destination: '/room-visualizer',
+        permanent: true,
+      },
+    ];
   },
 
   // Redirect singular /collection/:path* to plural /collections/:path*

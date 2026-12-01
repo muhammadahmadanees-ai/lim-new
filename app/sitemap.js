@@ -12,62 +12,43 @@ export default async function sitemap() {
       fetchAllProducts(),
     ]);
 
+    const now = new Date();
+
     const staticRoutes = [
-      { url: BASE_URL, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-      { url: `${BASE_URL}/collections`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-      { url: `${BASE_URL}/visualizer`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-      { url: `${BASE_URL}/faq`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-      { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-      { url: `${BASE_URL}/privacy-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-      { url: `${BASE_URL}/terms-of-service`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+      { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+      { url: `${BASE_URL}/collections`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
+      { url: `${BASE_URL}/terrazzo-tiles-pakistan`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+      { url: `${BASE_URL}/terrazzo-tiles-punjab`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+      { url: `${BASE_URL}/terrazzo-tiles-lahore`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+      { url: `${BASE_URL}/room-visualizer`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+      { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+      { url: `${BASE_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+      { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+      { url: `${BASE_URL}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+      { url: `${BASE_URL}/terms-of-service`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     ];
 
-    const categoryEntries = collections
-      .filter((col) => col.type === 'category')
-      .map((cat) => ({
-        url: `${BASE_URL}/collections/${slugify(cat.name)}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      }));
-
-    const collectionEntries = [];
-    collections
+    const collectionEntries = collections
       .filter((col) => col.type !== 'category')
-      .forEach((col) => {
-        const colSlug = slugify(col.name);
-        const parent = col.parent_id
-          ? collections.find((c) => c.id === col.parent_id)
-          : null;
-
-        if (parent) {
-          collectionEntries.push({
-            url: `${BASE_URL}/collections/${slugify(parent.name)}/${colSlug}`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-          });
-        }
-        collectionEntries.push({
-          url: `${BASE_URL}/collections/${colSlug}`,
-          lastModified: new Date(),
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        });
-      });
+      .map((col) => ({
+        url: `${BASE_URL}/collections/${slugify(col.name)}`,
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      }))
+      .filter((entry) => !entry.url.endsWith('/collections/'));
 
     const productEntries = products
       .map((prod) => ({
         url: `${BASE_URL}/products/${slugify(prod.name)}`,
-        lastModified: new Date(),
+        lastModified: now,
         changeFrequency: 'weekly',
-        priority: 0.8,
+        priority: 0.85,
       }))
       .filter((entry) => !entry.url.endsWith('/products/'));
 
     return [
       ...staticRoutes,
-      ...categoryEntries,
       ...collectionEntries,
       ...productEntries,
     ];
@@ -75,7 +56,7 @@ export default async function sitemap() {
     console.error('Error generating dynamic sitemap:', error);
     return [
       {
-        url: BASE_URL,
+        url: `${BASE_URL}/`,
         lastModified: new Date(),
         changeFrequency: 'weekly',
         priority: 1.0,

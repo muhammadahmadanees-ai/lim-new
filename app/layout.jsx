@@ -8,30 +8,11 @@ export const metadata = {
 
   // ── Primary SEO ──────────────────────────────────────────────────────────
   title: {
-    default: 'LIM Factory | Premium Terrazzo Tiles & Terrazzo Chips Tiles',
+    default: 'Premium Terrazzo Tiles & Terrazzo Chips | LIM Factory',
     template: '%s | LIM Factory',
   },
   description:
-    'Buy premium terrazzo tiles and terrazzo chips tiles handcrafted from 100% recycled marble. LIM Factory offers custom terrazzo flooring for residential & commercial spaces across Asia. Request free samples today.',
-  keywords: [
-    'terrazzo tile',
-    'terrazzo chips tile',
-    'buy terrazzo tiles',
-    'terrazzo floor tiles',
-    'custom terrazzo flooring',
-    'terrazzo chips flooring',
-    'handmade terrazzo tiles',
-    'recycled marble terrazzo',
-    'terrazzo tiles Asia',
-    'terrazzo tiles online',
-    'terrazzo mosaic tiles',
-    'luxury floor tiles',
-    'LIM Factory terrazzo',
-    'terrazzo slabs',
-    'pressed terrazzo tiles',
-    'terrazzo tiles for home',
-    'terrazzo tiles for commercial spaces',
-  ],
+    'Explore premium terrazzo tiles and terrazzo chips by LIM Factory. Handcrafted from 100% recycled marble in Pakistan. Browse collections, request samples, and create timeless architectural surfaces.',
   authors: [{ name: 'LIM Factory', url: BASE_URL }],
   creator: 'LIM Factory',
   publisher: 'LIM Factory',

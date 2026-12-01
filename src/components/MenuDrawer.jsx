@@ -323,13 +323,23 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct, onNavi
                 </Link>
               </li>
               <li>
-                <Link href="/collections" onClick={(e) => { if (onNavigate) onNavigate(); onClose(); const el = document.getElementById('collections'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); window.history.pushState(null, '', '/collections'); } }}>
+                <Link href="/collections" onClick={() => { if (onNavigate) onNavigate(); onClose(); }}>
                   <i className="fas fa-cubes section-link-icon"></i> Collections
                 </Link>
               </li>
               <li>
-                <Link href="/visualizer" onClick={(e) => { if (onNavigate) onNavigate(); onClose(); const el = document.getElementById('visualizer'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); window.history.pushState(null, '', '/visualizer'); } }}>
+                <Link href="/room-visualizer" onClick={() => { if (onNavigate) onNavigate(); onClose(); }}>
                   <i className="fas fa-palette section-link-icon"></i> Room Visualizer
+                </Link>
+              </li>
+              <li>
+                <Link href="/terrazzo-tiles-pakistan" onClick={() => { if (onNavigate) onNavigate(); onClose(); }}>
+                  <i className="fas fa-map-marker-alt section-link-icon"></i> Terrazzo in Pakistan
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" onClick={() => { if (onNavigate) onNavigate(); onClose(); }}>
+                  <i className="fas fa-info-circle section-link-icon"></i> About
                 </Link>
               </li>
               <li>

@@ -139,7 +139,10 @@ export default async function ProductPage({ params }) {
       : PREDEFINED_SIZES;
 
   // Build breadcrumbs matching visible trail
-  const breadcrumbs = [{ name: 'Home', url: BASE_URL }];
+  const breadcrumbs = [
+    { name: 'Home', url: `${BASE_URL}/` },
+    { name: 'Collections', url: `${BASE_URL}/collections` },
+  ];
   if (parentCategory) {
     breadcrumbs.push({
       name: parentCategory.name,
@@ -147,9 +150,12 @@ export default async function ProductPage({ params }) {
     });
   }
   if (collection) {
+    const colUrl = parentCategory
+      ? `${BASE_URL}/collections/${slugify(parentCategory.name)}/${collectionSlug}`
+      : `${BASE_URL}/collections/${collectionSlug}`;
     breadcrumbs.push({
       name: collection.name,
-      url: `${BASE_URL}/collections/${collectionSlug}`,
+      url: colUrl,
     });
   }
   breadcrumbs.push({
@@ -199,10 +205,10 @@ export default async function ProductPage({ params }) {
             <nav>
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
-                <li><Link href="/#collections">Collections</Link></li>
-                <li><Link href="/#visualizer">Visualizer</Link></li>
-                <li><Link href="/#faq">FAQ</Link></li>
-                <li><Link href="/#contact">Contact</Link></li>
+                <li><Link href="/collections">Collections</Link></li>
+                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/faq">FAQ</Link></li>
+                <li><Link href="/contact">Contact</Link></li>
               </ul>
             </nav>
           </div>
@@ -219,6 +225,10 @@ export default async function ProductPage({ params }) {
               <Link href="/" className="breadcrumb-item">
                 <i className="fas fa-home" style={{ marginRight: '4px' }}></i> Home
               </Link>
+              <span className="breadcrumb-sep">&gt;</span>
+              <Link href="/collections" className="breadcrumb-item">
+                Collections
+              </Link>
               {parentCategory && (
                 <>
                   <span className="breadcrumb-sep">&gt;</span>
@@ -234,7 +244,7 @@ export default async function ProductPage({ params }) {
                 <>
                   <span className="breadcrumb-sep">&gt;</span>
                   <Link
-                    href={`/collections/${collectionSlug}`}
+                    href={parentCategory ? `/collections/${slugify(parentCategory.name)}/${collectionSlug}` : `/collections/${collectionSlug}`}
                     className="breadcrumb-item"
                   >
                     {collection.name}
@@ -449,11 +459,14 @@ export default async function ProductPage({ params }) {
                 </div>
 
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                  <Link href="/#contact" className="btn btn-primary">
+                  <Link href="/contact" className="btn btn-primary">
                     INQUIRE NOW
                   </Link>
                   {collection && (
-                    <Link href={`/collections/${collectionSlug}`} className="btn btn-outline">
+                    <Link
+                      href={parentCategory ? `/collections/${slugify(parentCategory.name)}/${collectionSlug}` : `/collections/${collectionSlug}`}
+                      className="btn btn-outline"
+                    >
                       &larr; Back to {collection.name}
                     </Link>
                   )}
@@ -537,6 +550,8 @@ export default async function ProductPage({ params }) {
             </div>
             <div className="footer-links">
               <Link href="/">Home</Link>
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms-of-service">Terms of Service</Link>
               <a
                 href="https://www.instagram.com/terrazzobylimfactory"
                 target="_blank"
