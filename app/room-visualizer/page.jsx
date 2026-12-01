@@ -10,10 +10,11 @@ import { buildMetadata } from '../../src/lib/seo';
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: 'Room Visualizer — Terrazzo Tile Simulator | LIM Factory',
+  title: 'Terrazzo Room Visualizer | Preview Tiles in Your Space | LIM Factory',
   description:
-    'Experience handcrafted terrazzo tiles in your space with LIM Factory’s interactive room visualizer. Preview patterns, chip densities, and finishes.',
+    'Use LIM Factory’s terrazzo room visualizer to preview premium terrazzo tiles and chips in your living room, kitchen, or bathroom. Explore collections and request samples.',
   path: '/room-visualizer',
+  ogImageAlt: 'Interactive terrazzo room visualizer by LIM Factory',
 });
 
 export default async function RoomVisualizerPage() {

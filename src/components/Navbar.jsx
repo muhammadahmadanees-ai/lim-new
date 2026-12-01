@@ -48,6 +48,8 @@ const Navbar = ({ onOrderSamples, onToggleDrawer, onOpenSearch, onNavigate }) =>
           <img
             src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`}
             alt="LIM Factory Logo"
+            width={40}
+            height={40}
             className="logo-img"
           />
           <span className="logo-text">

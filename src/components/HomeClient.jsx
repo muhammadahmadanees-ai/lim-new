@@ -172,11 +172,12 @@ const HomeClient = ({ initialCollections, initialProducts, initialSizes, initial
       />
       
       <div style={{ display: !selectedCollection ? 'block' : 'none' }}>
-        <Hero />
+        <Hero isPrimaryPage={!initialSection} />
         <Collections
           onSelectCollection={setSelectedCollection}
           onOpenProduct={handleOpenProduct}
           initialCollections={initialCollections}
+          isPrimaryPage={initialSection === 'collections'}
         />
       </div>
       
@@ -189,9 +190,9 @@ const HomeClient = ({ initialCollections, initialProducts, initialSizes, initial
         />
       </div>
       
-      <Visualizer initialTiles={visualizerTiles} />
-      <FAQ initialSizes={initialSizes} />
-      <Contact />
+      <Visualizer initialTiles={visualizerTiles} isPrimaryPage={initialSection === 'visualizer'} />
+      <FAQ initialSizes={initialSizes} isPrimaryPage={initialSection === 'faq'} />
+      <Contact isPrimaryPage={initialSection === 'contact'} />
       <Footer />
 
       {/* Modals */}

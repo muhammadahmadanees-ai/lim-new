@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase, fetchCollectionsCached, getCollectionsCache } from '../supabase';
 import { slugify } from '../lib/slugify';
+import { getResponsiveSrcSet } from '../lib/image-url';
 import RecentlyViewed from './RecentlyViewed';
 
-const Collections = ({ onSelectCollection, onOpenProduct, initialCollections }) => {
+const Collections = ({ onSelectCollection, onOpenProduct, initialCollections, isPrimaryPage = false }) => {
   // Construct hierarchy dynamically
   const buildTree = (items) => {
     const itemMap = {};
@@ -236,8 +237,12 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections }) 
     <section id="collections" className="section bg-dark">
       <div className="container">
         <div className="section-header">
-          <h2>Our Collections</h2>
-          <p>Discover our premium range of customizable terrazzo products, organized in a modern catalog.</p>
+          {isPrimaryPage ? (
+            <h1>Terrazzo Tiles &amp; Terrazzo Chips</h1>
+          ) : (
+            <h2>Explore Terrazzo Collections</h2>
+          )}
+          <p>Discover our premium range of customizable terrazzo tiles, terrazzo chips, and custom terrazzo surfaces.</p>
         </div>
 
         {loading ? (
@@ -314,6 +319,10 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections }) 
                           {item.img ? (
                             <img 
                               src={item.img} 
+                              srcSet={getResponsiveSrcSet(item.img)}
+                              sizes="(max-width: 768px) 100vw, 33vw"
+                              width={800}
+                              height={800}
                               alt={`${item.name} — terrazzo ${item.type === 'category' ? 'tile collection' : 'chips tile'} by LIM Factory`}
                               loading="lazy" 
                               style={{
@@ -342,17 +351,14 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections }) 
                           <p className="card-desc">{item.desc}</p>
                           {isCategory ? (
                             <Link 
-                              href={`/collections/${slugify(item.name)}`} 
+                              href="/collections" 
                               className="link view-products-btn" 
                               onClick={(e) => { e.preventDefault(); e.stopPropagation(); selectNode(item); }}
                             >
                               Open Folder <span className="arrow-icon">&rarr;</span>
                             </Link>
                           ) : (() => {
-                            const itemParent = collections.find(c => c.id === item.parentId);
-                            const itemHref = itemParent
-                              ? `/collections/${slugify(itemParent.name)}/${slugify(item.name)}`
-                              : `/collections/${slugify(item.name)}`;
+                            const itemHref = `/collections/${slugify(item.name)}`;
                             return (
                               <Link 
                                 href={itemHref} 

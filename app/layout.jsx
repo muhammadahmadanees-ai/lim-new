@@ -1,28 +1,30 @@
 import './globals.css';
 import JsonLdSchema from '../src/components/JsonLdSchema';
+import { BASE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_NAME } from '../src/lib/seo';
 
-const BASE_URL = 'https://www.limfactory.co';
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#111111',
+};
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
 
-  // ── Primary SEO ──────────────────────────────────────────────────────────
   title: {
     default: 'Premium Terrazzo Tiles & Terrazzo Chips | LIM Factory',
     template: '%s | LIM Factory',
   },
   description:
-    'Explore premium terrazzo tiles and terrazzo chips by LIM Factory. Handcrafted from 100% recycled marble in Pakistan. Browse collections, request samples, and create timeless architectural surfaces.',
-  authors: [{ name: 'LIM Factory', url: BASE_URL }],
-  creator: 'LIM Factory',
-  publisher: 'LIM Factory',
+    'Explore premium terrazzo tiles and terrazzo chips by LIM Factory, originated in Mustafabad, Lahore, Pakistan. Browse collections, request samples, and create timeless architectural surfaces.',
+  authors: [{ name: SITE_NAME, url: BASE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
 
-  // ── Canonical & Alternates ───────────────────────────────────────────────
   alternates: {
-    canonical: BASE_URL,
+    canonical: `${BASE_URL}/`,
   },
 
-  // ── Robots ──────────────────────────────────────────────────────────────
   robots: {
     index: true,
     follow: true,
@@ -35,42 +37,38 @@ export const metadata = {
     },
   },
 
-  // ── Open Graph (Facebook, WhatsApp, LinkedIn) ────────────────────────────
   openGraph: {
     type: 'website',
-    url: BASE_URL,
-    siteName: 'LIM Factory',
-    title: 'LIM Factory | Premium Terrazzo Tiles & Terrazzo Chips Tiles',
+    url: `${BASE_URL}/`,
+    siteName: SITE_NAME,
+    title: 'Premium Terrazzo Tiles & Terrazzo Chips | LIM Factory',
     description:
-      'Handcrafted terrazzo tiles and terrazzo chips tiles made from 100% recycled marble. Custom sizes available for homes and commercial spaces.',
+      'Explore premium terrazzo tiles and terrazzo chips by LIM Factory. Handcrafted from 100% recycled marble in Mustafabad, Lahore, Pakistan.',
+    locale: 'en_PK',
     images: [
       {
-        url: `${BASE_URL}/tiles_cover.png`,
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'LIM Factory — Premium Terrazzo Tiles and Terrazzo Chips Tiles',
+        alt: DEFAULT_OG_IMAGE_ALT,
       },
     ],
-    locale: 'en_US',
   },
 
-  // ── Twitter / X Card ────────────────────────────────────────────────────
   twitter: {
     card: 'summary_large_image',
-    title: 'LIM Factory | Premium Terrazzo Tiles & Terrazzo Chips Tiles',
+    title: 'Premium Terrazzo Tiles & Terrazzo Chips | LIM Factory',
     description:
-      'Handcrafted terrazzo tiles and terrazzo chips tiles made from 100% recycled marble. Custom sizes available.',
-    images: [`${BASE_URL}/tiles_cover.png`],
+      'Explore premium terrazzo tiles and terrazzo chips by LIM Factory in Pakistan. Browse collections and request samples.',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: DEFAULT_OG_IMAGE_ALT,
+      },
+    ],
   },
 
-  // ── Google Search Console Verification ──────────────────────────────────
-  // TODO: Replace with your actual verification code from Google Search Console
-  // verification: {
-  //   google: 'YOUR_GOOGLE_VERIFICATION_CODE',
-  // },
-
-  // ── Category ────────────────────────────────────────────────────────────
-  category: 'Building Materials & Home Design',
+  category: 'Building Materials & Architectural Surfaces',
 };
 
 export default function RootLayout({ children }) {
@@ -78,18 +76,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/tiles_cover.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         <link href="https://fonts.cdnfonts.com/css/blanka" rel="stylesheet" />
-
-        {/* Geo / Regional targeting for Asia */}
-        <meta name="geo.region" content="AS" />
-        <meta name="geo.placename" content="Asia" />
-        <meta name="language" content="English" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="rating" content="general" />
 
         {/* Server-rendered JSON-LD structured data for search engines */}
         <JsonLdSchema />

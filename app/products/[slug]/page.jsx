@@ -15,6 +15,7 @@ import {
   fetchProductsByCollection,
 } from '../../../src/lib/supabase-server';
 import { slugify } from '../../../src/lib/slugify';
+import { buildMetadata } from '../../../src/lib/seo';
 import ProductJsonLd from '../../../src/components/ProductJsonLd';
 
 export const revalidate = 86400; // ISR: revalidate every 24 hours
@@ -49,36 +50,21 @@ export async function generateMetadata({ params }) {
     return { title: 'Product Not Found' };
   }
 
-  const title = `${product.name} — Terrazzo Tile by LIM Factory`;
+  const name = (product.name || 'Terrazzo Tile').trim();
+  const title = `${name} | Terrazzo Tile | LIM Factory`;
   const description =
     product.description ||
-    `${product.name} — handcrafted terrazzo tile made from 100% recycled marble. Available in custom sizes. Order from LIM Factory.`;
+    `${name} — handcrafted terrazzo tile made from 100% recycled marble in Mustafabad, Lahore. Explore specifications, sizes, and request samples from LIM Factory.`;
   const imgUrl =
     product.img || product.image || product.imageurl || product.imgurl || '';
 
-  return {
+  return buildMetadata({
     title,
     description,
-    alternates: {
-      canonical: `${BASE_URL}/products/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/products/${slug}`,
-      siteName: 'LIM Factory',
-      images: imgUrl
-        ? [{ url: imgUrl, width: 800, height: 800, alt: product.name }]
-        : [{ url: `${BASE_URL}/tiles_cover.png`, width: 1200, height: 630 }],
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: imgUrl ? [imgUrl] : [`${BASE_URL}/tiles_cover.png`],
-    },
-  };
+    path: `/products/${slug}`,
+    ogImage: imgUrl || undefined,
+    ogImageAlt: `${name} terrazzo tile with recycled marble aggregate by LIM Factory`,
+  });
 }
 
 // ── Page Component ──────────────────────────────────────────────────────
@@ -138,24 +124,15 @@ export default async function ProductPage({ params }) {
         })
       : PREDEFINED_SIZES;
 
-  // Build breadcrumbs matching visible trail
+  // Build breadcrumbs matching visible trail (canonical /collections/[slug] -> /products/[slug])
   const breadcrumbs = [
     { name: 'Home', url: `${BASE_URL}/` },
     { name: 'Collections', url: `${BASE_URL}/collections` },
   ];
-  if (parentCategory) {
-    breadcrumbs.push({
-      name: parentCategory.name,
-      url: `${BASE_URL}/collections/${slugify(parentCategory.name)}`,
-    });
-  }
-  if (collection) {
-    const colUrl = parentCategory
-      ? `${BASE_URL}/collections/${slugify(parentCategory.name)}/${collectionSlug}`
-      : `${BASE_URL}/collections/${collectionSlug}`;
+  if (collection && collectionSlug) {
     breadcrumbs.push({
       name: collection.name,
-      url: colUrl,
+      url: `${BASE_URL}/collections/${collectionSlug}`,
     });
   }
   breadcrumbs.push({
@@ -190,6 +167,8 @@ export default async function ProductPage({ params }) {
               <img
                 src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`}
                 alt="LIM Factory Logo"
+                width={40}
+                height={40}
                 className="logo-img"
               />
               <span className="logo-text">
@@ -206,7 +185,8 @@ export default async function ProductPage({ params }) {
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
                 <li><Link href="/collections">Collections</Link></li>
-                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/room-visualizer">Visualizer</Link></li>
+                <li><Link href="/about">About</Link></li>
                 <li><Link href="/faq">FAQ</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
@@ -229,22 +209,11 @@ export default async function ProductPage({ params }) {
               <Link href="/collections" className="breadcrumb-item">
                 Collections
               </Link>
-              {parentCategory && (
-                <>
-                  <span className="breadcrumb-sep">&gt;</span>
-                  <Link
-                    href={`/collections/${slugify(parentCategory.name)}`}
-                    className="breadcrumb-item"
-                  >
-                    {parentCategory.name}
-                  </Link>
-                </>
-              )}
               {collection && (
                 <>
                   <span className="breadcrumb-sep">&gt;</span>
                   <Link
-                    href={parentCategory ? `/collections/${slugify(parentCategory.name)}/${collectionSlug}` : `/collections/${collectionSlug}`}
+                    href={`/collections/${collectionSlug}`}
                     className="breadcrumb-item"
                   >
                     {collection.name}
@@ -464,7 +433,7 @@ export default async function ProductPage({ params }) {
                   </Link>
                   {collection && (
                     <Link
-                      href={parentCategory ? `/collections/${slugify(parentCategory.name)}/${collectionSlug}` : `/collections/${collectionSlug}`}
+                      href={`/collections/${collectionSlug}`}
                       className="btn btn-outline"
                     >
                       &larr; Back to {collection.name}
@@ -474,11 +443,54 @@ export default async function ProductPage({ params }) {
               </div>
             </div>
 
+            {/* ── Structured Technical & Care Sections ── */}
+            <div style={{ marginTop: '3.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+              <section style={{ background: 'rgba(0,0,0,0.02)', padding: '1.5rem', borderRadius: 'var(--radius)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.6rem' }}>Product Overview</h2>
+                <p style={{ lineHeight: 1.7, opacity: 0.85, margin: 0 }}>
+                  Handcrafted by LIM Factory (originated in Mustafabad, Lahore, Pakistan), {prodName} combines 100% recycled marble chips with hydraulic pressing for residential and commercial surfaces.
+                </p>
+              </section>
+              <section style={{ background: 'rgba(0,0,0,0.02)', padding: '1.5rem', borderRadius: 'var(--radius)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.6rem' }}>Specifications</h2>
+                <p style={{ lineHeight: 1.7, opacity: 0.85, margin: 0 }}>
+                  Sizes: {prodSizes ? prodSizes.replace(/x/gi, '×') + ' cm' : '30×30, 30×60, 45×45, 60×60, 60×120 cm'}. Minimum order: 20 sqft. Custom sizing available on order.
+                </p>
+              </section>
+              <section style={{ background: 'rgba(0,0,0,0.02)', padding: '1.5rem', borderRadius: 'var(--radius)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.6rem' }}>Applications</h2>
+                <p style={{ lineHeight: 1.7, opacity: 0.85, margin: 0 }}>
+                  Ideal for living room floors, kitchens, bathrooms, lobbies, and commercial spaces.{' '}
+                  <Link href="/room-visualizer" style={{ color: 'var(--accent-color, #d47b07)' }}>
+                    Try the terrazzo room visualizer
+                  </Link>.
+                </p>
+              </section>
+              <section style={{ background: 'rgba(0,0,0,0.02)', padding: '1.5rem', borderRadius: 'var(--radius)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.6rem' }}>Care &amp; Maintenance</h2>
+                <p style={{ lineHeight: 1.7, opacity: 0.85, margin: 0 }}>
+                  Clean with a pH-neutral cleaner and soft damp mop. Avoid acidic cleaners and re-seal every 1–2 years depending on foot traffic.
+                </p>
+              </section>
+            </div>
+
+            <section style={{ marginTop: '2rem', background: 'rgba(0,0,0,0.03)', padding: '1.5rem', borderRadius: 'var(--radius)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+              <div>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.35rem' }}>Request a Sample</h2>
+                <p style={{ margin: 0, opacity: 0.85 }}>
+                  Order physical terrazzo tile samples delivered across Pakistan or globally before confirming your project batch.
+                </p>
+              </div>
+              <Link href="/contact" className="btn btn-primary">
+                Request Terrazzo Tile Samples
+              </Link>
+            </section>
+
             {/* ── Related Products ── */}
             {relatedProducts.length > 0 && (
               <div style={{ marginTop: '4rem' }}>
                 <h2 style={{ fontWeight: 'bold', marginBottom: '1.5rem' }}>
-                  More from {collection?.name || 'this collection'}
+                  Related Terrazzo Tiles
                 </h2>
                 <div className="grid" id="related-products">
                   {relatedProducts.map((rp) => {

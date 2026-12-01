@@ -34,7 +34,7 @@ function buildJsonLdGraph() {
     },
     image: `${BASE_URL}/tiles_cover.png`,
     description:
-      'LIM Factory handcrafts premium terrazzo tiles and terrazzo chips tiles from 100% recycled marble, offering custom terrazzo flooring for residential and commercial spaces across Asia.',
+      'LIM Factory handcrafts premium terrazzo tiles and terrazzo chips from 100% recycled marble, originating in Mustafabad, Lahore, Pakistan for residential and commercial spaces.',
     email: 'limfactoryy@gmail.com',
     telephone: '+92-316-4934687',
     contactPoint: [
@@ -60,8 +60,7 @@ function buildJsonLdGraph() {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Main Road Lahore–Kasur Road',
-      addressLocality: 'Kasur',
+      addressLocality: 'Mustafabad, Lahore',
       addressRegion: 'Punjab',
       addressCountry: 'PK',
     },
@@ -73,18 +72,18 @@ function buildJsonLdGraph() {
     url: `${BASE_URL}/`,
     name: 'LIM Factory',
     description:
-      'Premium terrazzo tiles and terrazzo chips tiles handcrafted from 100% recycled marble.',
+      'Premium terrazzo tiles and terrazzo chips handcrafted from 100% recycled marble.',
     publisher: { '@id': `${BASE_URL}/#organization` },
-    inLanguage: 'en-US',
+    inLanguage: 'en-PK',
   };
 
   const webPage = {
     '@type': 'WebPage',
     '@id': `${BASE_URL}/#webpage`,
     url: `${BASE_URL}/`,
-    name: 'LIM Factory | Premium Terrazzo Tiles & Terrazzo Chips Tiles',
+    name: 'Premium Terrazzo Tiles & Terrazzo Chips | LIM Factory',
     description:
-      'Buy premium terrazzo tiles and terrazzo chips tiles handcrafted from 100% recycled marble. Custom terrazzo flooring for residential & commercial spaces across Asia.',
+      'Explore premium terrazzo tiles and terrazzo chips by LIM Factory, originated in Mustafabad, Lahore, Pakistan.',
     isPartOf: { '@id': `${BASE_URL}/#website` },
     about: { '@id': `${BASE_URL}/#organization` },
     primaryImageOfPage: {
@@ -93,7 +92,7 @@ function buildJsonLdGraph() {
       width: 1200,
       height: 630,
     },
-    inLanguage: 'en-US',
+    inLanguage: 'en-PK',
     video: { '@id': `${BASE_URL}/#herovideo` },
   };
 

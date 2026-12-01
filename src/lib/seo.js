@@ -1,15 +1,14 @@
 /**
  * Centralized SEO Metadata & JSON-LD Utility
  *
- * Ensures every indexable page has:
- * - Unique <title> and <meta name="description">
- * - Canonical URL on https://www.limfactory.co
- * - Open Graph & Twitter Card tags
- * - Robots directives (no keywords meta tag)
+ * Reusable across all indexable and non-indexable Next.js App Router pages.
+ * Never emits <meta name="keywords"> (Google ignores it).
+ * Uses locale `en_PK` and canonical host `https://www.limfactory.co`.
  */
 
 export const BASE_URL = 'https://www.limfactory.co';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/tiles_cover.png`;
+export const DEFAULT_OG_IMAGE_ALT = 'LIM Factory — Premium Terrazzo Tiles & Terrazzo Chips in Pakistan';
 export const SITE_NAME = 'LIM Factory';
 
 export function canonicalUrl(path = '/') {
@@ -21,9 +20,12 @@ export function canonicalUrl(path = '/') {
 export function buildMetadata({
   title,
   description,
+  canonicalUrl: explicitCanonical,
   path = '/',
-  ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt,
+  twitterCard = 'summary_large_image',
   robots = {
     index: true,
     follow: true,
@@ -36,8 +38,9 @@ export function buildMetadata({
     },
   },
 }) {
-  const url = canonicalUrl(path);
+  const url = explicitCanonical || canonicalUrl(path);
   const imageUrl = ogImage || DEFAULT_OG_IMAGE;
+  const imageAlt = ogImageAlt || title || DEFAULT_OG_IMAGE_ALT;
 
   return {
     title,
@@ -52,21 +55,26 @@ export function buildMetadata({
       siteName: SITE_NAME,
       title,
       description,
+      locale: 'en_PK',
       images: [
         {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: imageAlt,
         },
       ],
-      locale: 'en_US',
     },
     twitter: {
-      card: 'summary_large_image',
+      card: twitterCard,
       title,
       description,
-      images: [imageUrl],
+      images: [
+        {
+          url: imageUrl,
+          alt: imageAlt,
+        },
+      ],
     },
   };
 }

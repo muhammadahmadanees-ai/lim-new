@@ -1,21 +1,13 @@
 import Link from 'next/link';
+import { buildMetadata } from '../../src/lib/seo';
 
-const BASE_URL = 'https://www.limfactory.co';
-
-export const metadata = {
+export const metadata = buildMetadata({
   title: 'Privacy Policy | LIM Factory',
-  description: 'LIM Factory Privacy Policy — Learn how we collect, use, protect, and handle your personal information when using our website and services.',
-  alternates: {
-    canonical: `${BASE_URL}/privacy-policy`,
-  },
-  openGraph: {
-    title: 'Privacy Policy | LIM Factory',
-    description: 'LIM Factory Privacy Policy — Learn how we collect, use, protect, and handle your personal information.',
-    url: `${BASE_URL}/privacy-policy`,
-    siteName: 'LIM Factory',
-    type: 'website',
-  },
-};
+  description:
+    'LIM Factory Privacy Policy — Learn how we collect, use, protect, and handle your personal information when requesting terrazzo tile samples or quotes.',
+  path: '/privacy-policy',
+  ogImageAlt: 'LIM Factory Privacy Policy',
+});
 
 export default function PrivacyPolicyPage() {
   const logoUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`;
@@ -30,6 +22,8 @@ export default function PrivacyPolicyPage() {
               <img
                 src={logoUrl}
                 alt="LIM Factory Logo"
+                width={40}
+                height={40}
                 className="logo-img"
               />
               <span className="logo-text">
@@ -46,7 +40,8 @@ export default function PrivacyPolicyPage() {
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
                 <li><Link href="/collections">Collections</Link></li>
-                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/room-visualizer">Visualizer</Link></li>
+                <li><Link href="/about">About</Link></li>
                 <li><Link href="/faq">FAQ</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>

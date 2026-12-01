@@ -9,26 +9,17 @@
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import HomeClient from '../../src/components/HomeClient';
 import HomepageProductsJsonLd from '../../src/components/HomepageProductsJsonLd';
+import { buildMetadata } from '../../src/lib/seo';
 
 export const revalidate = 3600; // ISR: 1 hour
 
-export const metadata = {
-  title: 'Contact Us — Get in Touch | LIM Factory',
+export const metadata = buildMetadata({
+  title: 'Contact LIM Factory | Request Terrazzo Tile Samples & Quotes',
   description:
-    'Contact LIM Factory for custom terrazzo orders, architectural consultations, quotes, and sample requests. Reach out via WhatsApp, phone, or email.',
-  alternates: {
-    canonical: 'https://www.limfactory.co/contact',
-  },
-  openGraph: {
-    title: 'Contact Us — Get in Touch | LIM Factory',
-    description:
-      'Contact LIM Factory for custom terrazzo orders, quotes, and sample requests.',
-    url: 'https://www.limfactory.co/contact',
-    siteName: 'LIM Factory',
-    images: [{ url: 'https://www.limfactory.co/tiles_cover.png', width: 1200, height: 630 }],
-    type: 'website',
-  },
-};
+    'Contact LIM Factory to request terrazzo tile samples, discuss custom projects, or get a quote for premium terrazzo tiles and terrazzo chips in Pakistan and worldwide.',
+  path: '/contact',
+  ogImageAlt: 'Contact LIM Factory for terrazzo tile samples and architectural quotes',
+});
 
 export default async function ContactPage() {
   let collections = [];

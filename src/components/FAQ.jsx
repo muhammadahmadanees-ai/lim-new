@@ -18,7 +18,7 @@ const FAQItem = ({ question, answer }) => {
   );
 };
 
-const FAQ = ({ initialSizes }) => {
+const FAQ = ({ initialSizes, isPrimaryPage = false }) => {
   const fallbackSizes = '<strong>30×30 cm</strong>, <strong>60×60 cm</strong>, and <strong>60×120 cm</strong>';
   const [dynamicSizes, setDynamicSizes] = useState(initialSizes || fallbackSizes);
 
@@ -83,8 +83,8 @@ const FAQ = ({ initialSizes }) => {
     <section id="faq" className="section bg-dark">
       <div className="container">
         <div className="section-header">
-          <h2>Frequently Asked Questions</h2>
-          <p>Everything you need to know.</p>
+          {isPrimaryPage ? <h1>Terrazzo Tiles FAQ</h1> : <h2>Frequently Asked Questions</h2>}
+          <p>Everything you need to know about terrazzo tile samples, installation, maintenance, and custom orders.</p>
         </div>
         <div className="faq-list">
           {faqs.map((faq, index) => (

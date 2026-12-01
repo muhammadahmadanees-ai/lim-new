@@ -46,6 +46,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/tiles',
+        destination: '/collections',
+        permanent: true,
+      },
+      {
+        source: '/collections/tiles',
+        destination: '/collections',
+        permanent: true,
+      },
+      {
+        source: '/collections/tiles/:slug',
+        destination: '/collections/:slug',
+        permanent: true,
+      },
+      {
         source: '/collection/:path*',
         destination: '/collections/:path*',
         permanent: true,
@@ -58,6 +73,16 @@ const nextConfig = {
       {
         source: '/visualizer',
         destination: '/room-visualizer',
+        permanent: true,
+      },
+      {
+        source: '/privacy',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/terms',
+        destination: '/terms-of-service',
         permanent: true,
       },
     ];

@@ -15,6 +15,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { fetchAllCollections, fetchProductsByCollection } from '../../../src/lib/supabase-server';
 import { slugify } from '../../../src/lib/slugify';
+import { buildMetadata } from '../../../src/lib/seo';
 
 export const revalidate = 86400; // ISR: revalidate every 24 hours
 
@@ -73,41 +74,19 @@ function resolveRoute(collections, slugArray) {
   return null;
 }
 
-// ── Generate static params for all categories & collections ──────────────
+// ── Generate static params for leaf collections (no duplicate /collections/tiles/*) ──
 export async function generateStaticParams() {
   const collections = await fetchAllCollections();
   const params = [];
 
-  const categories = collections.filter((c) => c.type === 'category');
-  const leafCollections = collections.filter((c) => c.type !== 'category');
-
-  // 1. Categories: ['tiles']
-  categories.forEach((cat) => {
-    const catSlug = slugify(cat.name);
-    if (catSlug) {
-      params.push({ slug: [catSlug] });
-    }
-  });
-
-  // 2. Leaf collections with parent: ['tiles', 'single-body-tiles']
-  leafCollections.forEach((col) => {
-    const colSlug = slugify(col.name);
-    if (!colSlug) return;
-
-    const parent = col.parent_id
-      ? collections.find((c) => c.id === col.parent_id)
-      : null;
-
-    if (parent) {
-      const parentSlug = slugify(parent.name);
-      if (parentSlug) {
-        params.push({ slug: [parentSlug, colSlug] });
+  collections
+    .filter((c) => c.type !== 'category')
+    .forEach((col) => {
+      const colSlug = slugify(col.name);
+      if (colSlug) {
+        params.push({ slug: [colSlug] });
       }
-    }
-
-    // Also single-segment collection for backward compatibility
-    params.push({ slug: [colSlug] });
-  });
+    });
 
   return params;
 }
@@ -122,51 +101,27 @@ export async function generateMetadata({ params }) {
     return { title: 'Collection Not Found' };
   }
 
-  const { type, item, parent } = route;
+  const { type, item } = route;
   const isCategory = type === 'category';
-
-  let canonicalPath = '';
-  if (isCategory) {
-    canonicalPath = `/collections/${slugify(item.name)}`;
-  } else if (parent) {
-    canonicalPath = `/collections/${slugify(parent.name)}/${slugify(item.name)}`;
-  } else {
-    canonicalPath = `/collections/${slugify(item.name)}`;
-  }
+  const canonicalPath = isCategory ? '/collections' : `/collections/${slugify(item.name)}`;
 
   const title = isCategory
-    ? `${item.name} Terrazzo Collections — LIM Factory`
-    : `${item.name} — Terrazzo Tiles by LIM Factory`;
+    ? 'Terrazzo Tiles & Terrazzo Chips | LIM Factory'
+    : `${item.name} | Terrazzo Tile Collection | LIM Factory`;
 
   const description =
     item.description ||
     (isCategory
-      ? `Explore handcrafted terrazzo tile collections in the ${item.name} category made from 100% recycled marble by LIM Factory.`
-      : `Explore the ${item.name} collection of premium terrazzo tiles handcrafted from 100% recycled marble by LIM Factory.`);
+      ? 'Browse premium terrazzo tiles, terrazzo chips, and custom surface collections by LIM Factory.'
+      : `Explore the ${item.name} collection of premium terrazzo tiles handcrafted from 100% recycled marble by LIM Factory in Pakistan.`);
 
-  return {
+  return buildMetadata({
     title,
     description,
-    alternates: {
-      canonical: `${BASE_URL}${canonicalPath}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}${canonicalPath}`,
-      siteName: 'LIM Factory',
-      images: item.img
-        ? [{ url: item.img, width: 1200, height: 630, alt: item.name }]
-        : [{ url: `${BASE_URL}/tiles_cover.png`, width: 1200, height: 630 }],
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: item.img ? [item.img] : [`${BASE_URL}/tiles_cover.png`],
-    },
-  };
+    path: canonicalPath,
+    ogImage: item.img || undefined,
+    ogImageAlt: `${item.name} terrazzo tile collection by LIM Factory`,
+  });
 }
 
 // ── Page Component ──────────────────────────────────────────────────────
@@ -182,30 +137,16 @@ export default async function CollectionCatchAllPage({ params }) {
   const { type, item, children, parent } = route;
   const isCategory = type === 'category';
 
-  // Build Breadcrumbs
+  // Build Breadcrumbs (canonical /collections/[slug] without duplicate /collections/tiles)
   const breadcrumbs = [
     { name: 'Home', url: `${BASE_URL}/` },
     { name: 'Collections', url: `${BASE_URL}/collections` },
   ];
 
-  if (isCategory) {
+  if (!isCategory) {
     breadcrumbs.push({
       name: item.name,
       url: `${BASE_URL}/collections/${slugify(item.name)}`,
-    });
-  } else {
-    if (parent) {
-      breadcrumbs.push({
-        name: parent.name,
-        url: `${BASE_URL}/collections/${slugify(parent.name)}`,
-      });
-    }
-    const currentUrl = parent
-      ? `${BASE_URL}/collections/${slugify(parent.name)}/${slugify(item.name)}`
-      : `${BASE_URL}/collections/${slugify(item.name)}`;
-    breadcrumbs.push({
-      name: item.name,
-      url: currentUrl,
     });
   }
 
@@ -262,6 +203,8 @@ export default async function CollectionCatchAllPage({ params }) {
               <img
                 src={logoUrl}
                 alt="LIM Factory Logo"
+                width={40}
+                height={40}
                 className="logo-img"
               />
               <span className="logo-text">
@@ -278,7 +221,8 @@ export default async function CollectionCatchAllPage({ params }) {
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
                 <li><Link href="/collections">Collections</Link></li>
-                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/room-visualizer">Visualizer</Link></li>
+                <li><Link href="/about">About</Link></li>
                 <li><Link href="/faq">FAQ</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
@@ -301,24 +245,8 @@ export default async function CollectionCatchAllPage({ params }) {
               <Link href="/collections" className="breadcrumb-item">
                 Collections
               </Link>
-              {isCategory ? (
+              {!isCategory && (
                 <>
-                  <span className="breadcrumb-sep">&gt;</span>
-                  <span className="breadcrumb-item active">{item.name}</span>
-                </>
-              ) : (
-                <>
-                  {parent && (
-                    <>
-                      <span className="breadcrumb-sep">&gt;</span>
-                      <Link
-                        href={`/collections/${slugify(parent.name)}`}
-                        className="breadcrumb-item"
-                      >
-                        {parent.name}
-                      </Link>
-                    </>
-                  )}
                   <span className="breadcrumb-sep">&gt;</span>
                   <span className="breadcrumb-item active">{item.name}</span>
                 </>
@@ -347,7 +275,7 @@ export default async function CollectionCatchAllPage({ params }) {
                 <div className="grid collections-grid" id="collections-container">
                   {children.map((child) => {
                     const childColSlug = slugify(child.name);
-                    const childHref = `/collections/${slugify(item.name)}/${childColSlug}`;
+                    const childHref = `/collections/${childColSlug}`;
                     const childImg = child.img || child.image || child.imageurl || '';
 
                     return (

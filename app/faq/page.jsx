@@ -9,26 +9,17 @@
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import HomeClient from '../../src/components/HomeClient';
 import HomepageProductsJsonLd from '../../src/components/HomepageProductsJsonLd';
+import { buildMetadata } from '../../src/lib/seo';
 
 export const revalidate = 3600; // ISR: 1 hour
 
-export const metadata = {
-  title: 'FAQ — Frequently Asked Questions | LIM Factory',
+export const metadata = buildMetadata({
+  title: 'Terrazzo Tiles FAQ | Samples, Installation & Maintenance | LIM Factory',
   description:
-    'Answers to common questions about LIM Factory terrazzo tiles, specifications, custom sizes, international shipping, and sample ordering.',
-  alternates: {
-    canonical: 'https://www.limfactory.co/faq',
-  },
-  openGraph: {
-    title: 'FAQ — Frequently Asked Questions | LIM Factory',
-    description:
-      'Answers to common questions about LIM Factory terrazzo tiles, specifications, custom sizes, and ordering.',
-    url: 'https://www.limfactory.co/faq',
-    siteName: 'LIM Factory',
-    images: [{ url: 'https://www.limfactory.co/tiles_cover.png', width: 1200, height: 630 }],
-    type: 'website',
-  },
-};
+    'Find answers about LIM Factory terrazzo tiles in Pakistan, including terrazzo tile samples, custom orders, installation, maintenance, delivery, and terrazzo chips.',
+  path: '/faq',
+  ogImageAlt: 'Frequently asked questions about LIM Factory terrazzo tiles',
+});
 
 export default async function FAQPage() {
   let collections = [];

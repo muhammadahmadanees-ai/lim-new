@@ -1,21 +1,13 @@
 import Link from 'next/link';
+import { buildMetadata } from '../../src/lib/seo';
 
-const BASE_URL = 'https://www.limfactory.co';
-
-export const metadata = {
+export const metadata = buildMetadata({
   title: 'Terms of Service | LIM Factory',
-  description: 'LIM Factory Terms & Conditions — Material characteristics, ordering process, custom manufacturing, payment, and delivery policies for our terrazzo products.',
-  alternates: {
-    canonical: `${BASE_URL}/terms-of-service`,
-  },
-  openGraph: {
-    title: 'Terms of Service | LIM Factory',
-    description: 'LIM Factory Terms & Conditions — Material characteristics, ordering process, custom manufacturing, payment, and delivery policies.',
-    url: `${BASE_URL}/terms-of-service`,
-    siteName: 'LIM Factory',
-    type: 'website',
-  },
-};
+  description:
+    'LIM Factory Terms & Conditions — Material characteristics, ordering process, custom terrazzo manufacturing, payment, and delivery policies.',
+  path: '/terms-of-service',
+  ogImageAlt: 'LIM Factory Terms of Service',
+});
 
 export default function TermsOfServicePage() {
   const logoUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`;
@@ -30,6 +22,8 @@ export default function TermsOfServicePage() {
               <img
                 src={logoUrl}
                 alt="LIM Factory Logo"
+                width={40}
+                height={40}
                 className="logo-img"
               />
               <span className="logo-text">
@@ -46,7 +40,8 @@ export default function TermsOfServicePage() {
               <ul className="nav-links pc-only-flex">
                 <li><Link href="/">Home</Link></li>
                 <li><Link href="/collections">Collections</Link></li>
-                <li><Link href="/visualizer">Visualizer</Link></li>
+                <li><Link href="/room-visualizer">Visualizer</Link></li>
+                <li><Link href="/about">About</Link></li>
                 <li><Link href="/faq">FAQ</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>

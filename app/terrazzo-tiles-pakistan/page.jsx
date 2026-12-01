@@ -13,25 +13,26 @@ export const revalidate = 3600;
 export const metadata = buildMetadata({
   title: 'Terrazzo Tiles in Pakistan | Premium Surfaces | LIM Factory',
   description:
-    'Buy premium handcrafted terrazzo tiles and terrazzo chips in Pakistan from LIM Factory. 100% recycled marble tiles with nationwide delivery to Lahore, Islamabad, and Karachi.',
+    'Explore premium terrazzo tiles and terrazzo chips in Pakistan by LIM Factory. Browse collections, request samples, and enquire about custom projects.',
   path: '/terrazzo-tiles-pakistan',
+  ogImageAlt: 'Premium terrazzo tiles and terrazzo chips in Pakistan by LIM Factory',
 });
 
 const PAKISTAN_FAQS = [
   {
+    question: 'Where are LIM Factory terrazzo tiles manufactured in Pakistan?',
+    answer:
+      'LIM Factory originated in Mustafabad, Lahore, Punjab, Pakistan, where our architect-led team crafts precast terrazzo tiles and terrazzo chips from 100% recycled marble.',
+  },
+  {
     question: 'Does LIM Factory deliver terrazzo tiles across Pakistan?',
     answer:
-      'Yes. From our manufacturing facility on Lahore–Kasur Road, we dispatch palletized terrazzo tiles and physical sample boxes nationwide to Lahore, Islamabad, Rawalpindi, Karachi, Faisalabad, Multan, and Peshawar.',
+      'Yes. We dispatch crated terrazzo floor tiles and physical terrazzo tile sample boxes nationwide across Lahore, Islamabad, Rawalpindi, Karachi, Multan, Faisalabad, and surrounding regions.',
   },
   {
-    question: 'How can I request terrazzo tile samples in Pakistan?',
+    question: 'Can I order custom terrazzo tiles and 60x60 formats in Pakistan?',
     answer:
-      'You can request physical samples through our Contact page or WhatsApp (+92-316-4934687). Our team helps you select chip colors, finishes, and tile sizes before production.',
-  },
-  {
-    question: 'What is the minimum order quantity and lead time in Pakistan?',
-    answer:
-      'Our minimum order quantity is 20 sq. ft. Made-to-order terrazzo batches typically take 2 to 4 weeks depending on volume and custom sizing.',
+      'Yes. Standard sizes include 30×30 cm, 30×60 cm, 45×45 cm, 60×60 cm, and 60×120 cm, with custom chip colors and sizing available on order (minimum order 20 sqft).',
   },
 ];
 
@@ -70,10 +71,10 @@ export default async function TerrazzoTilesPakistanPage() {
           Premium Terrazzo Tiles in Pakistan
         </h1>
         <p style={{ fontSize: '1.08rem', lineHeight: 1.75, color: '#444', marginBottom: '2rem' }}>
-          LIM Factory is a Lahore-based architectural terrazzo manufacturer producing precast terrazzo floor tiles, wall
-          tiles, and graded marble terrazzo chips for projects across Pakistan. Handcrafted from 100% recycled Pakistani
-          marble aggregates, our tiles are engineered to withstand Pakistan&apos;s climate while delivering timeless
-          architectural character.
+          Originated in Mustafabad, Lahore, LIM Factory is a trusted terrazzo tile supplier in Pakistan crafting
+          architectural terrazzo floor tiles, terrazzo chips tiles, and custom terrazzo surfaces from 100% recycled
+          marble. Engineered for residential kitchens, bathrooms, living rooms, and commercial developments, our tiles
+          combine traditional stone longevity with modern hydraulic precision.
         </p>
 
         <section style={{ marginBottom: '2.5rem' }}>
@@ -95,7 +96,7 @@ export default async function TerrazzoTilesPakistanPage() {
                   textDecoration: 'none',
                 }}
               >
-                View {col.name} &rarr;
+                Explore {col.name} collection &rarr;
               </Link>
             ))}
           </div>
@@ -114,7 +115,7 @@ export default async function TerrazzoTilesPakistanPage() {
                   fontWeight: 600,
                 }}
               >
-                {prod.name} &rarr;
+                {prod.name} terrazzo tile &rarr;
               </Link>
             ))}
           </div>
@@ -122,26 +123,25 @@ export default async function TerrazzoTilesPakistanPage() {
 
         <section style={{ marginBottom: '2.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.6rem' }}>Sample Request Process</h2>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.6rem' }}>Terrazzo Tile Samples Nationwide</h2>
             <p style={{ lineHeight: 1.7, color: '#444' }}>
-              Share your project location and preferred designs via our <Link href="/contact" style={{ color: '#8a6d3b' }}>contact form</Link> or
-              WhatsApp. We ship physical terrazzo tile samples so architects and homeowners can review stone tones in
-              natural site lighting.
+              Request physical terrazzo tile samples via our <Link href="/contact" style={{ color: '#8a6d3b' }}>contact page</Link> or
+              preview textures first in our <Link href="/room-visualizer" style={{ color: '#8a6d3b' }}>terrazzo room visualizer</Link>.
             </p>
           </div>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.6rem' }}>Nationwide Supply &amp; Delivery</h2>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.6rem' }}>Regional Coverage in Punjab &amp; Lahore</h2>
             <p style={{ lineHeight: 1.7, color: '#444' }}>
-              Crated and palletized shipments leave our Lahore–Kasur Road factory for residential, retail, and commercial
-              sites across <Link href="/terrazzo-tiles-punjab" style={{ color: '#8a6d3b' }}>Punjab</Link>,{' '}
-              <Link href="/terrazzo-tiles-lahore" style={{ color: '#8a6d3b' }}>Lahore</Link>, Islamabad, and Karachi.
+              Explore dedicated local information for{' '}
+              <Link href="/terrazzo-tiles-punjab" style={{ color: '#8a6d3b' }}>terrazzo tiles in Punjab</Link> and{' '}
+              <Link href="/terrazzo-tiles-lahore" style={{ color: '#8a6d3b' }}>terrazzo tiles in Lahore</Link>.
             </p>
           </div>
         </section>
 
         <section style={{ marginBottom: '2.5rem' }}>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '1rem' }}>
-            Frequently Asked Questions — Terrazzo Tiles in Pakistan
+            Frequently Asked Questions — Terrazzo Tiles Pakistan
           </h2>
           <div style={{ display: 'grid', gap: '1rem' }}>
             {PAKISTAN_FAQS.map((faq) => (
@@ -158,7 +158,7 @@ export default async function TerrazzoTilesPakistanPage() {
             href="/contact"
             style={{ background: '#111', color: '#fff', padding: '0.9rem 1.6rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
           >
-            Request Samples / Quote
+            Request terrazzo tile samples
           </Link>
           <a
             href="https://wa.me/923164934687"
@@ -172,7 +172,7 @@ export default async function TerrazzoTilesPakistanPage() {
             href="/collections"
             style={{ background: '#fff', color: '#111', border: '1px solid #ccc', padding: '0.9rem 1.6rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
           >
-            Browse Collections
+            Browse terrazzo tile collections
           </Link>
         </div>
       </main>

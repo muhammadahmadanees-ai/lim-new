@@ -1,8 +1,9 @@
 "use client";
 import React, { useRef, useEffect, useState } from 'react';
 import { supabase, getAllProductsFromCache } from '../supabase';
+import { getResponsiveSrcSet } from '../lib/image-url';
 
-const Visualizer = ({ initialTiles }) => {
+const Visualizer = ({ initialTiles, isPrimaryPage = false }) => {
   const uploadAreaRef = useRef(null);
   const fileInputRef = useRef(null);
   const workspaceRef = useRef(null);
@@ -341,8 +342,8 @@ const Visualizer = ({ initialTiles }) => {
     <section id="visualizer" className="section">
       <div className="container">
         <div className="section-header">
-          <h2>Room Visualizer</h2>
-          <p>Upload a photo of your room and see how our terrazzo tiles look in your space.</p>
+          {isPrimaryPage ? <h1>Terrazzo Room Visualizer</h1> : <h2>Terrazzo Room Visualizer</h2>}
+          <p>Upload a photo of your living room, kitchen, or bathroom and preview our terrazzo tiles in your space.</p>
         </div>
         <div className="visualizer-container">
           <div className="visualizer-upload" id="visualizer-upload" ref={uploadAreaRef}>
@@ -388,7 +389,11 @@ const Visualizer = ({ initialTiles }) => {
                     {tile.img && (
                       <img 
                         src={tile.img} 
-                        alt={tile.name} 
+                        srcSet={getResponsiveSrcSet(tile.img)}
+                        sizes="96px"
+                        width={400}
+                        height={400}
+                        alt={`${tile.name} terrazzo tile texture preview for room visualizer`} 
                         loading="lazy" 
                         style={{
                           position: 'absolute',

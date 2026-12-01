@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase, fetchProductsCached, getProductsCache } from '../supabase';
 import { slugify } from '../lib/slugify';
+import { getResponsiveSrcSet } from '../lib/image-url';
 
 const ShrinkText = ({ text }) => {
   return (
@@ -129,7 +130,11 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox })
                   {prod.img ? (
                     <img 
                       src={prod.img} 
-                      alt={prod.name} 
+                      srcSet={getResponsiveSrcSet(prod.img)}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      width={800}
+                      height={800}
+                      alt={`${prod.name} terrazzo tile with recycled marble aggregate by LIM Factory`} 
                       loading="lazy" 
                       style={{
                         position: 'absolute',

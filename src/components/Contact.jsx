@@ -2,7 +2,7 @@
 import React from 'react';
 import { supabase } from '../supabase';
 
-const Contact = () => {
+const Contact = ({ isPrimaryPage = false }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
@@ -62,7 +62,7 @@ const Contact = () => {
     <section id="contact" className="section">
       <div className="container contact-container">
         <div className="contact-info">
-          <h2>Contact Us</h2>
+          {isPrimaryPage ? <h1>Contact LIM Factory</h1> : <h2>Contact Us</h2>}
           <ul className="contact-details">
             <li><strong>Email:</strong> limfactoryy@gmail.com</li>
             <li><strong>Phone 1:</strong> +92 316 4934 687</li>
