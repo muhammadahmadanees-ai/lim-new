@@ -41,24 +41,23 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/collection',
+        destination: '/collections',
+        permanent: true,
+      },
+      {
         source: '/collection/:path*',
         destination: '/collections/:path*',
+        permanent: true,
+      },
+      {
+        source: '/faqs',
+        destination: '/faq',
         permanent: true,
       },
       {
         source: '/visualizer',
         destination: '/room-visualizer',
-        permanent: true,
-      },
-    ];
-  },
-
-  // Redirect singular /collection/:path* to plural /collections/:path*
-  async redirects() {
-    return [
-      {
-        source: '/collection/:path*',
-        destination: '/collections/:path*',
         permanent: true,
       },
     ];

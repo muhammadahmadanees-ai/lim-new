@@ -17,6 +17,7 @@ const Navbar = ({ onOrderSamples, onToggleDrawer, onOpenSearch, onNavigate }) =>
     if (el) {
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.pushState(null, '', path);
     }
   };
 
