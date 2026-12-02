@@ -8,14 +8,11 @@
  *   - Organization (with @id, logo ImageObject, contactPoint array, social sameAs, and address)
  *   - WebSite (with @id and publisher reference)
  *   - WebPage (homepage node tying WebSite and Organization together, with video reference)
- *   - FAQPage (Q&As drawn from shared faqData.js for visible parity)
  *   - Service ("Custom Terrazzo Flooring" offering with full catalog per Section 4.3)
  *   - VideoObject (hero video with duration per Section 4.1)
  */
 
-import { FAQ_DATA } from '../data/faqData.js';
-
-const BASE_URL = 'https://www.limfactory.co';
+import { BASE_URL, DEFAULT_OG_IMAGE } from '../lib/seo';
 
 function buildJsonLdGraph() {
   const organization = {
@@ -27,12 +24,12 @@ function buildJsonLdGraph() {
     logo: {
       '@type': 'ImageObject',
       '@id': `${BASE_URL}/#logo`,
-      url: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`,
-      contentUrl: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`,
-      width: '512',
-      height: '512',
+      url: `${BASE_URL}/lim-logo.webp`,
+      contentUrl: `${BASE_URL}/lim-logo.webp`,
+      width: 6250,
+      height: 6250,
     },
-    image: `${BASE_URL}/tiles_cover.png`,
+    image: DEFAULT_OG_IMAGE,
     description:
       'LIM Factory handcrafts premium terrazzo tiles and terrazzo chips from 100% recycled marble, originating in Mustafabad, Lahore, Pakistan for residential and commercial spaces.',
     email: 'limfactoryy@gmail.com',
@@ -88,26 +85,12 @@ function buildJsonLdGraph() {
     about: { '@id': `${BASE_URL}/#organization` },
     primaryImageOfPage: {
       '@type': 'ImageObject',
-      url: `${BASE_URL}/tiles_cover.png`,
+      url: DEFAULT_OG_IMAGE,
       width: 1200,
       height: 630,
     },
     inLanguage: 'en-PK',
     video: { '@id': `${BASE_URL}/#herovideo` },
-  };
-
-  const faqPage = {
-    '@type': 'FAQPage',
-    '@id': `${BASE_URL}/#faq`,
-    mainEntityOfPage: { '@id': `${BASE_URL}/#webpage` },
-    mainEntity: FAQ_DATA.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answerText,
-      },
-    })),
   };
 
   const service = {
@@ -164,7 +147,7 @@ function buildJsonLdGraph() {
     name: 'LIM Factory — Handcrafted Terrazzo Tiles Showcase',
     description:
       'A showcase of LIM Factory\'s handcrafted terrazzo tiles, made from 100% recycled marble, for residential and commercial flooring.',
-    thumbnailUrl: [`${BASE_URL}/tiles_cover.png`],
+    thumbnailUrl: [DEFAULT_OG_IMAGE],
     uploadDate: '2026-01-15T08:00:00+00:00',
     duration: 'PT0M28S',
     contentUrl:
@@ -174,7 +157,7 @@ function buildJsonLdGraph() {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [organization, webSite, webPage, faqPage, service, videoObject],
+    '@graph': [organization, webSite, webPage, service, videoObject],
   };
 }
 

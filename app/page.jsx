@@ -8,7 +8,7 @@
  * placeholder text that crawlers previously saw — the HTML now contains
  * real catalog data in the initial server response.
  *
- * Also injects server-rendered Product/ItemList JSON-LD for SEO (Section 4.2).
+ * Also injects server-rendered collection ItemList JSON-LD for SEO (Section 4.2).
  *
  * ISR revalidates every hour so Supabase is queried at most once per hour,
  * not once per visitor — dramatically reducing egress bandwidth.
@@ -16,7 +16,13 @@
 
 import { fetchAllCollections, fetchAllProducts } from '../src/lib/supabase-server';
 import HomeClient from '../src/components/HomeClient';
+import JsonLdSchema from '../src/components/JsonLdSchema';
 import HomepageProductsJsonLd from '../src/components/HomepageProductsJsonLd';
+import { canonicalUrl } from '../src/lib/seo';
+
+export const metadata = {
+  alternates: { canonical: canonicalUrl('/') },
+};
 
 export const revalidate = 3600; // ISR: revalidate every 1 hour
 
@@ -62,8 +68,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Server-rendered Product/ItemList JSON-LD (invisible markup in <head>) */}
-      <HomepageProductsJsonLd collections={collections} products={products} />
+      <JsonLdSchema />
+      <HomepageProductsJsonLd collections={collections} path="/" />
 
       {/* Client-side interactive homepage shell with server-fetched data */}
       <HomeClient

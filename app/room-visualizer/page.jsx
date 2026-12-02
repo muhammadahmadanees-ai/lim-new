@@ -4,7 +4,6 @@
 
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import HomeClient from '../../src/components/HomeClient';
-import HomepageProductsJsonLd from '../../src/components/HomepageProductsJsonLd';
 import { buildMetadata } from '../../src/lib/seo';
 
 export const revalidate = 3600;
@@ -32,7 +31,6 @@ export default async function RoomVisualizerPage() {
 
   return (
     <>
-      <HomepageProductsJsonLd collections={collections} products={products} />
       <HomeClient
         initialCollections={collections}
         initialProducts={products}

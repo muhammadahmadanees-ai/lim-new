@@ -8,8 +8,8 @@
 
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import HomeClient from '../../src/components/HomeClient';
-import HomepageProductsJsonLd from '../../src/components/HomepageProductsJsonLd';
-import { buildMetadata } from '../../src/lib/seo';
+import { buildFaqSchema, buildMetadata } from '../../src/lib/seo';
+import { DYNAMIC_SIZES_TOKEN, FAQ_DATA } from '../../src/data/faqData';
 
 export const revalidate = 3600; // ISR: 1 hour
 
@@ -60,9 +60,19 @@ export default async function FAQPage() {
     }
   }
 
+  const faqSchema = buildFaqSchema(FAQ_DATA.map((faq) => ({
+    question: faq.question,
+    answerText: initialSizes && faq.answerHtml.includes(DYNAMIC_SIZES_TOKEN)
+      ? faq.answerHtml.replace(DYNAMIC_SIZES_TOKEN, initialSizes).replace(/<[^>]*>/g, '')
+      : faq.answerText,
+  })));
+
   return (
     <>
-      <HomepageProductsJsonLd collections={collections} products={products} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+      />
       <HomeClient
         initialCollections={collections}
         initialProducts={products}

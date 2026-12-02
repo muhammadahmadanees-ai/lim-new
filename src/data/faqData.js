@@ -10,7 +10,7 @@
  *
  * The "What sizes are available?" answer contains a `{DYNAMIC_SIZES}` token that
  * the FAQ UI component replaces at runtime with live data from Supabase.
- * The JSON-LD version uses the static fallback sizes.
+ * The FAQ page uses the server-fetched sizes in its structured data when available.
  */
 
 export const DYNAMIC_SIZES_TOKEN = '{DYNAMIC_SIZES}';
@@ -55,7 +55,7 @@ export const FAQ_DATA = [
     answerHtml:
       'Yes, we ship worldwide. Shipping costs and times vary by destination. Please contact us at <a href="https://mail.google.com/mail/?view=cm&to=limfactoryy@gmail.com" target="_blank" style="color: var(--accent-color);">limfactoryy@gmail.com</a> for a quote.',
     answerText:
-      'Yes, we ship worldwide. Shipping costs and times vary by destination. Please contact us for a quote.',
+      'Yes, we ship worldwide. Shipping costs and times vary by destination. Please contact us at limfactoryy@gmail.com for a quote.',
   },
   {
     question: 'What is the minimum order quantity?',

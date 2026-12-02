@@ -15,7 +15,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { fetchAllCollections, fetchProductsByCollection } from '../../../src/lib/supabase-server';
 import { slugify } from '../../../src/lib/slugify';
-import { buildMetadata } from '../../../src/lib/seo';
+import { buildMetadata, catalogMetaDescription } from '../../../src/lib/seo';
 
 export const revalidate = 86400; // ISR: revalidate every 24 hours
 
@@ -109,11 +109,12 @@ export async function generateMetadata({ params }) {
     ? 'Terrazzo Tiles & Terrazzo Chips | LIM Factory'
     : `${item.name} | Terrazzo Tile Collection | LIM Factory`;
 
-  const description =
-    item.description ||
-    (isCategory
+  const description = catalogMetaDescription(
+    item.description,
+    isCategory
       ? 'Browse premium terrazzo tiles, terrazzo chips, and custom surface collections by LIM Factory.'
-      : `Explore the ${item.name} collection of premium terrazzo tiles handcrafted from 100% recycled marble by LIM Factory in Pakistan.`);
+      : `Explore the ${item.name} collection of premium terrazzo tiles handcrafted from 100% recycled marble by LIM Factory in Pakistan.`,
+  );
 
   return buildMetadata({
     title,
@@ -186,8 +187,6 @@ export default async function CollectionCatchAllPage({ params }) {
     ],
   };
 
-  const logoUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`;
-
   return (
     <div className="home-page">
       <script
@@ -201,7 +200,7 @@ export default async function CollectionCatchAllPage({ params }) {
           <div className="container nav-container mobile-nav-layout">
             <Link href="/" className="logo nav-mobile-center">
               <img
-                src={logoUrl}
+                src="/lim-logo.webp"
                 alt="LIM Factory Logo"
                 width={40}
                 height={40}

@@ -8,7 +8,6 @@
 
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import HomeClient from '../../src/components/HomeClient';
-import HomepageProductsJsonLd from '../../src/components/HomepageProductsJsonLd';
 import { buildMetadata } from '../../src/lib/seo';
 
 export const revalidate = 3600; // ISR: 1 hour
@@ -36,7 +35,6 @@ export default async function ContactPage() {
 
   return (
     <>
-      <HomepageProductsJsonLd collections={collections} products={products} />
       <HomeClient
         initialCollections={collections}
         initialProducts={products}

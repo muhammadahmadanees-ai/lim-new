@@ -46,7 +46,7 @@ const Navbar = ({ onOrderSamples, onToggleDrawer, onOpenSearch, onNavigate }) =>
         </button>
         <Link href="/" className="logo nav-mobile-center" onClick={(e) => handleNavClick(e, '/', '')}>
           <img
-            src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`}
+            src="/lim-logo.webp"
             alt="LIM Factory Logo"
             width={40}
             height={40}

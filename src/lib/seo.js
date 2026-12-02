@@ -7,7 +7,7 @@
  */
 
 export const BASE_URL = 'https://www.limfactory.co';
-export const DEFAULT_OG_IMAGE = `${BASE_URL}/tiles_cover.png`;
+export const DEFAULT_OG_IMAGE = `${BASE_URL}/terrazzo-social.jpg`;
 export const DEFAULT_OG_IMAGE_ALT = 'LIM Factory — Premium Terrazzo Tiles & Terrazzo Chips in Pakistan';
 export const SITE_NAME = 'LIM Factory';
 
@@ -59,8 +59,7 @@ export function buildMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          ...(imageUrl === DEFAULT_OG_IMAGE ? { width: 1200, height: 630 } : {}),
           alt: imageAlt,
         },
       ],
@@ -77,6 +76,14 @@ export function buildMetadata({
       ],
     },
   };
+}
+
+export function catalogMetaDescription(description, fallback) {
+  const text = description?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text || text.length < 50) return fallback;
+  if (text.length <= 160) return text;
+  const excerpt = text.slice(0, 157).replace(/\s+\S*$/, '');
+  return `${excerpt}…`;
 }
 
 export function buildBreadcrumbSchema(items) {

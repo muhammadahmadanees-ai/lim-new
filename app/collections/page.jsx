@@ -36,7 +36,7 @@ export default async function CollectionsPage() {
 
   return (
     <>
-      <HomepageProductsJsonLd collections={collections} products={products} />
+      <HomepageProductsJsonLd collections={collections} path="/collections" />
       <HomeClient
         initialCollections={collections}
         initialProducts={products}

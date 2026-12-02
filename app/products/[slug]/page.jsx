@@ -15,7 +15,7 @@ import {
   fetchProductsByCollection,
 } from '../../../src/lib/supabase-server';
 import { slugify } from '../../../src/lib/slugify';
-import { buildMetadata } from '../../../src/lib/seo';
+import { buildMetadata, catalogMetaDescription } from '../../../src/lib/seo';
 import ProductJsonLd from '../../../src/components/ProductJsonLd';
 
 export const revalidate = 86400; // ISR: revalidate every 24 hours
@@ -52,9 +52,10 @@ export async function generateMetadata({ params }) {
 
   const name = (product.name || 'Terrazzo Tile').trim();
   const title = `${name} | Terrazzo Tile | LIM Factory`;
-  const description =
-    product.description ||
-    `${name} — handcrafted terrazzo tile made from 100% recycled marble in Mustafabad, Lahore. Explore specifications, sizes, and request samples from LIM Factory.`;
+  const description = catalogMetaDescription(
+    product.description,
+    `${name} — handcrafted terrazzo tile made from 100% recycled marble in Mustafabad, Lahore. Explore specifications, sizes, and request samples from LIM Factory.`,
+  );
   const imgUrl =
     product.img || product.image || product.imageurl || product.imgurl || '';
 
@@ -165,7 +166,7 @@ export default async function ProductPage({ params }) {
           <div className="container nav-container mobile-nav-layout">
             <Link href="/" className="logo nav-mobile-center">
               <img
-                src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`}
+                src="/lim-logo.webp"
                 alt="LIM Factory Logo"
                 width={40}
                 height={40}

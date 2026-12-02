@@ -10,8 +10,6 @@ export const metadata = buildMetadata({
 });
 
 export default function TermsOfServicePage() {
-  const logoUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/lim_transparent_logo.png`;
-
   return (
     <div className="home-page">
       <main>
@@ -20,7 +18,7 @@ export default function TermsOfServicePage() {
           <div className="container nav-container mobile-nav-layout">
             <Link href="/" className="logo nav-mobile-center">
               <img
-                src={logoUrl}
+                src="/lim-logo.webp"
                 alt="LIM Factory Logo"
                 width={40}
                 height={40}
