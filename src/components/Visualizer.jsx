@@ -343,7 +343,14 @@ const Visualizer = ({ initialTiles, isPrimaryPage = false }) => {
       <div className="container">
         <div className="section-header">
           {isPrimaryPage ? <h1>Terrazzo Room Visualizer</h1> : <h2>Terrazzo Room Visualizer</h2>}
-          <p>Upload a photo of your living room, kitchen, or bathroom and preview our terrazzo tiles in your space.</p>
+          {isPrimaryPage ? (
+            <p>To preview terrazzo tiles in your own room, upload a photo with the floor in view
+              and select a tile. Drag the yellow corners and blue side handles to fit the floor.
+              Adjust the tile scale to compare pattern sizes, or change the opacity to see the
+              original floor beneath the preview.</p>
+          ) : (
+            <p>Upload a photo of your living room, kitchen, or bathroom and preview our terrazzo tiles in your space.</p>
+          )}
         </div>
         <div className="visualizer-container">
           <div className="visualizer-upload" id="visualizer-upload" ref={uploadAreaRef}>

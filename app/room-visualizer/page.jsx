@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata = buildMetadata({
   title: 'Terrazzo Room Visualizer | Preview Tiles in Your Space | LIM Factory',
   description:
-    'Use LIM Factory’s terrazzo room visualizer to preview premium terrazzo tiles and chips in your living room, kitchen, or bathroom. Explore collections and request samples.',
+    'Upload a room photo, fit terrazzo tiles to your floor, and adjust the pattern scale. Preview LIM Factory finishes in your own space before requesting a sample.',
   path: '/room-visualizer',
   ogImageAlt: 'Interactive terrazzo room visualizer by LIM Factory',
 });

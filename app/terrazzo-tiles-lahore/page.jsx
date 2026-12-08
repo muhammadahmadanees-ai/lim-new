@@ -5,6 +5,7 @@
 import Link from 'next/link';
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
 import { slugify } from '../../src/lib/slugify';
+import { getResponsiveSrcSet } from '../../src/lib/image-url';
 import { buildMetadata } from '../../src/lib/seo';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
 
@@ -104,8 +105,13 @@ export default async function TerrazzoTilesLahorePage() {
               <Link
                 key={prod.id}
                 href={`/products/${slugify(prod.name)}`}
-                style={{ color: '#8a6d3b', fontWeight: 600, textDecoration: 'none', marginRight: '0.75rem' }}
+                style={{ color: '#644e29', fontWeight: 600, width: '8rem' }}
               >
+                {prod.img && (
+                  <img src={prod.img} srcSet={getResponsiveSrcSet(prod.img)} sizes="8rem"
+                    width="128" height="128" loading="lazy" alt=""
+                    style={{ display: 'block', width: '100%', objectFit: 'contain' }} />
+                )}
                 {prod.name} &rarr;
               </Link>
             ))}
@@ -114,8 +120,10 @@ export default async function TerrazzoTilesLahorePage() {
 
         <section style={{ marginBottom: '2rem', background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
           <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-            Local Lahore Contact Options
+            Request a terrazzo tile quote in Lahore
           </h2>
+          <p>Send the tile name or reference, your approximate floor area and your delivery
+            area in Lahore. Include the tile size if you have chosen one.</p>
           <p style={{ lineHeight: 1.7, color: '#444', margin: 0 }}>
             <strong>Phone / WhatsApp:</strong> +92 316 4934 687 &nbsp;|&nbsp; +92 333 7000 737 &nbsp;|&nbsp;{' '}
             <strong>Email:</strong> limfactoryy@gmail.com

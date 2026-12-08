@@ -242,8 +242,32 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections, is
           ) : (
             <h2>Explore Terrazzo Collections</h2>
           )}
-          <p>Discover our premium range of customizable terrazzo tiles, terrazzo chips, and custom terrazzo surfaces.</p>
+          {isPrimaryPage ? (
+            <p>
+              Explore <Link href="/collections/single-body-tiles">Single Body Tiles</Link> and{' '}
+              <Link href="/collections/dual-body-tiles">Dual Body Tiles</Link>. Open a tile to see its
+              finish and reference or request a sample. To compare patterns on your own floor,
+              try the <Link href="/room-visualizer">room visualizer</Link>.
+            </p>
+          ) : (
+            <p>Discover our premium range of customizable terrazzo tiles, terrazzo chips, and custom terrazzo surfaces.</p>
+          )}
         </div>
+
+        {isPrimaryPage && (
+          <details>
+            <summary>How do I choose between Single Body and Dual Body terrazzo tiles?</summary>
+            <p>Our Single Body collection includes slabs with marble inlays. For a geometric
+              floor, start with <Link href="/products/black-cadence">Black Cadence</Link>, which pairs white
+              marble inlays with a charcoal background.</p>
+            <p>Our Dual Body collection features hydraulically pressed tiles. For a pale floor with a
+              scattered chip pattern, try <Link href="/products/noir-veil">Noir Veil</Link>. Its white base
+              contains fine beige specks and larger black chips.</p>
+            <p>If your design includes an exposed edge or must meet a particular floor height, give
+              the factory your tile reference and ask for its cross-section and finished thickness.
+              Request a sample to check the face and edge together.</p>
+          </details>
+        )}
 
         {loading ? (
           <p style={{ textAlign: 'center', padding: '3rem 0' }}>Loading collections catalog...</p>
