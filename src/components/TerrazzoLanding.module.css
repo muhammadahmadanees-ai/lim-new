@@ -1,0 +1,136 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  border: 1px solid var(--brand-red);
+  border-radius: 4px;
+}
+
+.primary {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.secondary {
+  color: #86181b;
+  background: #fff;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.25rem);
+  margin-block: 1rem 1.25rem;
+}
+
+.swatches li {
+  min-width: 0;
+}
+
+.swatch {
+  height: 100%;
+  display: block;
+  border: 1px solid #ded8ce;
+  background: #fff;
+}
+
+.swatch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #f1ede6;
+}
+
+.swatchLabel {
+  padding: 0.65rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.swatchLabel span {
+  display: block;
+  color: #534a42;
+  font-size: 0.85rem;
+}
+
+.swatch:hover strong,
+.secondary:hover {
+  text-decoration: underline;
+}
+
+.actions a:focus-visible,
+.swatch:focus-visible {
+  outline: 2px solid #86181b;
+  outline-offset: 3px;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.collectionCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.25rem;
+}
+
+.collectionCards a:focus-visible {
+  outline: 2px solid #86181b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .collectionCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comparison article {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid #ded8ce;
+  background: #fff;
+}
+
+.comparison h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.comparison a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.comparison p + p {
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+}

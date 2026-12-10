@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase, fetchCollectionsCached, getCollectionsCache } from '../supabase';
 import { slugify } from '../lib/slugify';
-import { getResponsiveSrcSet } from '../lib/image-url';
+import CollectionCardContent from './CollectionCardContent';
 import RecentlyViewed from './RecentlyViewed';
 
 const Collections = ({ onSelectCollection, onOpenProduct, initialCollections, isPrimaryPage = false }) => {
@@ -247,7 +247,9 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections, is
               Explore <Link href="/collections/single-body-tiles">Single Body Tiles</Link> and{' '}
               <Link href="/collections/dual-body-tiles">Dual Body Tiles</Link>. Open a tile to see its
               finish and reference or request a sample. To compare patterns on your own floor,
-              try the <Link href="/room-visualizer">room visualizer</Link>.
+              try the <Link href="/room-visualizer">room visualizer</Link>. For samples and shipping,
+              see <Link href="/terrazzo-tiles-lahore">Lahore delivery</Link> or{' '}
+              <Link href="/terrazzo-tiles-pakistan">delivery across Pakistan</Link>.
             </p>
           ) : (
             <p>Discover our premium range of customizable terrazzo tiles, terrazzo chips, and custom terrazzo surfaces.</p>
@@ -332,68 +334,15 @@ const Collections = ({ onSelectCollection, onOpenProduct, initialCollections, is
                         key={item.id} 
                         onClick={() => selectNode(item)}
                       >
-                        <div
-                          className="img-placeholder explorer-card-img"
-                          style={{
-                            position: 'relative',
-                            overflow: 'hidden',
-                            backgroundColor: '#ffffff'
-                          }}
-                        >
-                          {item.img ? (
-                            <img 
-                              src={item.img} 
-                              srcSet={getResponsiveSrcSet(item.img)}
-                              sizes="(max-width: 768px) 100vw, 33vw"
-                              width={800}
-                              height={800}
-                              alt={`${item.name} — terrazzo ${item.type === 'category' ? 'tile collection' : 'chips tile'} by LIM Factory`}
-                              loading="lazy" 
-                              style={{
-                                position: 'absolute',
-                                top: 0,
-                                left: 0,
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'contain',
-                                padding: '1.5rem',
-                                boxSizing: 'border-box'
-                              }}
-                            />
-                          ) : (
-                            <i className={`fas ${isCategory ? 'fa-folder fa-4x' : 'fa-layer-group fa-4x'}`} style={{ color: '#ccc' }}></i>
-                          )}
-                        </div>
-                        <div className="card-content">
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                            <i className={`fas ${isCategory ? 'fa-folder' : 'fa-layer-group'}`} style={{ color: 'var(--accent-color)' }}></i>
-                            <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: '#888' }}>
-                              {isCategory ? 'Category' : 'Collection'}
-                            </span>
-                          </div>
-                          <h3 style={{ fontWeight: 'bold' }}>{item.name}</h3>
-                          <p className="card-desc">{item.desc}</p>
-                          {isCategory ? (
-                            <Link 
-                              href="/collections" 
-                              className="link view-products-btn" 
-                              onClick={(e) => { e.preventDefault(); e.stopPropagation(); selectNode(item); }}
-                            >
-                              Open Folder <span className="arrow-icon">&rarr;</span>
-                            </Link>
-                          ) : (() => {
-                            const itemHref = `/collections/${slugify(item.name)}`;
-                            return (
-                              <Link 
-                                href={itemHref} 
-                                className="link view-products-btn" 
-                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); selectNode(item); }}
-                              >
-                                View Products <span className="arrow-icon">&rarr;</span>
-                              </Link>
-                            );
-                          })()}
-                        </div>
+                        <CollectionCardContent item={item}>
+                          <Link
+                            href={isCategory ? '/collections' : `/collections/${slugify(item.name)}`}
+                            className="link view-products-btn"
+                            onClick={(e) => { e.preventDefault(); e.stopPropagation(); selectNode(item); }}
+                          >
+                            {isCategory ? 'Open Folder' : 'View Products'} <span className="arrow-icon">&rarr;</span>
+                          </Link>
+                        </CollectionCardContent>
                       </div>
                     );
                   })}

@@ -4,10 +4,9 @@
 
 import Link from 'next/link';
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
-import { slugify } from '../../src/lib/slugify';
-import { getResponsiveSrcSet } from '../../src/lib/image-url';
 import { buildMetadata } from '../../src/lib/seo';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
+import { TerrazzoActions, TerrazzoCollectionCards, TerrazzoSwatches } from '../../src/components/TerrazzoLanding';
 
 export const revalidate = 3600;
 
@@ -28,10 +27,12 @@ export default async function TerrazzoTilesLahorePage() {
       fetchAllCollections(),
       fetchAllProducts(),
     ]);
-  } catch (e) {}
+  } catch (error) {
+    console.error('Error fetching Lahore page catalogue:', error);
+  }
 
   const leafCollections = collections.filter((c) => c.type !== 'category');
-  const featuredProducts = products.slice(0, 6);
+  const featuredProducts = products.filter((product) => product.img && product.name?.trim()).slice(0, 4);
 
   return (
     <div style={{ minHeight: '100vh', background: '#f8f7f5', color: '#222' }}>
@@ -49,22 +50,31 @@ export default async function TerrazzoTilesLahorePage() {
           Premium Terrazzo Tiles in Lahore
         </h1>
         <p style={{ fontSize: '1.08rem', lineHeight: 1.75, color: '#444', marginBottom: '2rem' }}>
-          LIM Factory is proudly originated in <strong>Mustafabad, Lahore</strong>, crafting architectural terrazzo tiles,
-          terrazzo chips tiles, and custom terrazzo surfaces from 100% recycled marble. Founded by architects in Lahore,
-          our team supports residential homes, boutique commercial spaces, and architectural studios across DHA Lahore,
-          Gulberg, Model Town, Johar Town, Cantt, and Bahria Town with direct factory production and tailored sample
-          consultations.
+          LIM Factory began in <strong>Mustafabad, Lahore</strong> and makes architectural terrazzo tiles and custom
+          surfaces from recycled marble. Compare real finishes, request physical samples for your home or studio,
+          and ask our team for a quote with delivery to your Lahore project site.
         </p>
+        <TerrazzoActions location="Lahore" />
 
-        <section style={{ marginBottom: '2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+        <section style={{ marginBottom: '2rem' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.6rem' }}>
+            Terrazzo designs for Lahore projects
+          </h2>
+          <p>Open a design to check its tile sizes and reference. Share that reference when requesting a physical sample.</p>
+          <TerrazzoSwatches products={featuredProducts} collections={leafCollections} />
+          <Link href="/collections" style={{ color: '#86181b', textDecoration: 'underline' }}>
+            Browse all terrazzo tiles
+          </Link>
+        </section>
+
+        <section style={{ marginBottom: '2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           <div style={{ background: '#fff', padding: '1.6rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.65rem' }}>
               Originated in Mustafabad, Lahore
             </h2>
             <p style={{ lineHeight: 1.7, color: '#444', margin: 0 }}>
-              Every batch of terrazzo tiles is hydraulically pressed using selected marble chips and mineral pigments
-              under strict architectural supervision—delivering dense, low-porosity tiles in 30×30 cm, 30×60 cm, 45×45 cm,
-              60×60 cm, and 60×120 cm dimensions.
+              Explore Single Body designs with marble inlays and Dual Body designs with pressed chip patterns.
+              Catalogue sizes include 30×30, 30×60, 45×45, 60×60 and 60×120 cm, depending on the design.
             </p>
           </div>
           <div style={{ background: '#fff', padding: '1.6rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
@@ -72,8 +82,8 @@ export default async function TerrazzoTilesLahorePage() {
               Terrazzo Tile Samples &amp; Lahore Delivery
             </h2>
             <p style={{ lineHeight: 1.7, color: '#444', margin: 0 }}>
-              Request physical terrazzo tile samples directly to your Lahore project site or studio. Standard batches are
-              produced in 2–4 weeks with direct site delivery across Greater Lahore and zero middleman markup.
+              Request samples for your project site or studio in DHA, Gulberg, Model Town, Johar Town, Cantt or Bahria Town.
+              Share your area and project date so the team can confirm sample delivery, lead time and site delivery.
             </p>
           </div>
         </section>
@@ -89,33 +99,7 @@ export default async function TerrazzoTilesLahorePage() {
               terrazzo room visualizer
             </Link>.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
-            {leafCollections.map((col) => (
-              <Link
-                key={col.id}
-                href={`/collections/${slugify(col.name)}`}
-                style={{ background: '#f8f7f5', border: '1px solid #ddd', padding: '0.65rem 1.1rem', borderRadius: '6px', color: '#111', fontWeight: 600, textDecoration: 'none' }}
-              >
-                View {col.name} &rarr;
-              </Link>
-            ))}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-            {featuredProducts.map((prod) => (
-              <Link
-                key={prod.id}
-                href={`/products/${slugify(prod.name)}`}
-                style={{ color: '#644e29', fontWeight: 600, width: '8rem' }}
-              >
-                {prod.img && (
-                  <img src={prod.img} srcSet={getResponsiveSrcSet(prod.img)} sizes="8rem"
-                    width="128" height="128" loading="lazy" alt=""
-                    style={{ display: 'block', width: '100%', objectFit: 'contain' }} />
-                )}
-                {prod.name} &rarr;
-              </Link>
-            ))}
-          </div>
+          <TerrazzoCollectionCards collections={leafCollections} />
         </section>
 
         <section style={{ marginBottom: '2rem', background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
@@ -125,33 +109,17 @@ export default async function TerrazzoTilesLahorePage() {
           <p>Send the tile name or reference, your approximate floor area and your delivery
             area in Lahore. Include the tile size if you have chosen one.</p>
           <p style={{ lineHeight: 1.7, color: '#444', margin: 0 }}>
-            <strong>Phone / WhatsApp:</strong> +92 316 4934 687 &nbsp;|&nbsp; +92 333 7000 737 &nbsp;|&nbsp;{' '}
+            <strong>Phone / WhatsApp:</strong>{' '}
+            <a href="tel:+923164934687">+92 316 4934 687</a> &nbsp;|&nbsp;{' '}
+            <a href="tel:+923337000737">+92 333 7000 737</a> &nbsp;|&nbsp;{' '}
             <strong>Email:</strong> limfactoryy@gmail.com
           </p>
         </section>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-          <Link
-            href="/collections"
-            style={{ background: '#111', color: '#fff', padding: '0.85rem 1.5rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            Browse terrazzo tiles and collections
-          </Link>
-          <a
-            href="https://wa.me/923164934687"
-            target="_blank"
-            rel="noreferrer"
-            style={{ background: '#25D366', color: '#fff', padding: '0.85rem 1.5rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            WhatsApp Lahore Team
-          </a>
-          <Link
-            href="/contact"
-            style={{ background: '#fff', color: '#111', border: '1px solid #ccc', padding: '0.85rem 1.5rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            Request terrazzo tile samples
-          </Link>
-        </div>
+        <TerrazzoActions location="Lahore" />
+        <Link href="/terrazzo-tiles-pakistan" style={{ color: '#86181b', textDecoration: 'underline' }}>
+          See terrazzo tile delivery across Pakistan
+        </Link>
       </main>
     </div>
   );

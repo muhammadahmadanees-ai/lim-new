@@ -4,9 +4,10 @@
 
 import Link from 'next/link';
 import { fetchAllCollections, fetchAllProducts } from '../../src/lib/supabase-server';
-import { slugify } from '../../src/lib/slugify';
 import { buildMetadata, buildFaqSchema } from '../../src/lib/seo';
 import Breadcrumbs from '../../src/components/Breadcrumbs';
+import { TerrazzoActions, TerrazzoCollectionCards, TerrazzoSwatches } from '../../src/components/TerrazzoLanding';
+import styles from '../../src/components/TerrazzoLanding.module.css';
 
 export const revalidate = 3600;
 
@@ -34,6 +35,11 @@ const PAKISTAN_FAQS = [
     answer:
       'Yes. Standard sizes include 30×30 cm, 30×60 cm, 45×45 cm, 60×60 cm, and 60×120 cm, with custom chip colors and sizing available on order (minimum order 20 sqft).',
   },
+  {
+    question: 'What affects the price of terrazzo tiles in Pakistan?',
+    answer:
+      'Your quote depends on the tile design and size, the quantity, any custom work, and the delivery destination. Share the design reference, preferred size, approximate area and delivery city so the team can quote your project.',
+  },
 ];
 
 export default async function TerrazzoTilesPakistanPage() {
@@ -50,7 +56,7 @@ export default async function TerrazzoTilesPakistanPage() {
   }
 
   const leafCollections = collections.filter((c) => c.type !== 'category');
-  const featuredProducts = products.slice(0, 8);
+  const featuredProducts = products.filter((product) => product.img && product.name?.trim()).slice(0, 8);
   const faqSchema = buildFaqSchema(PAKISTAN_FAQS);
 
   return (
@@ -71,62 +77,49 @@ export default async function TerrazzoTilesPakistanPage() {
           Premium Terrazzo Tiles in Pakistan
         </h1>
         <p style={{ fontSize: '1.08rem', lineHeight: 1.75, color: '#444', marginBottom: '2rem' }}>
-          Originated in Mustafabad, Lahore, LIM Factory is a trusted terrazzo tile supplier in Pakistan crafting
-          architectural terrazzo floor tiles, terrazzo chips tiles, and custom terrazzo surfaces from 100% recycled
-          marble. Engineered for residential kitchens, bathrooms, living rooms, and commercial developments, our tiles
-          combine traditional stone longevity with modern hydraulic precision.
+          LIM Factory makes architectural terrazzo tiles and custom surfaces from recycled marble in Lahore and ships
+          across Pakistan. Compare Single Body and Dual Body designs, then request a physical sample or get a quote
+          for delivery to your project city.
         </p>
+        <TerrazzoActions location="Pakistan" />
 
         <section style={{ marginBottom: '2.5rem' }}>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '1rem' }}>
-            Explore Terrazzo Collections &amp; Featured Designs
+            Explore terrazzo tile designs
           </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '1.25rem' }}>
-            {leafCollections.map((col) => (
-              <Link
-                key={col.id}
-                href={`/collections/${slugify(col.name)}`}
-                style={{
-                  background: '#fff',
-                  border: '1px solid #ddd',
-                  padding: '0.75rem 1.2rem',
-                  borderRadius: '6px',
-                  color: '#111',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                Explore {col.name} collection &rarr;
-              </Link>
-            ))}
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1rem' }}>
-            {featuredProducts.map((prod) => (
-              <Link
-                key={prod.id}
-                href={`/products/${slugify(prod.name)}`}
-                style={{
-                  background: '#fff',
-                  border: '1px solid #e5e5e5',
-                  borderRadius: '8px',
-                  padding: '1rem',
-                  color: '#111',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                }}
-              >
-                {prod.name} terrazzo tile &rarr;
-              </Link>
-            ))}
-          </div>
+          <TerrazzoSwatches products={featuredProducts} collections={leafCollections} />
+          <TerrazzoCollectionCards collections={leafCollections} />
+          <Link href="/collections" style={{ color: '#86181b', textDecoration: 'underline' }}>
+            Browse the full terrazzo catalogue
+          </Link>
         </section>
 
-        <section style={{ marginBottom: '2.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+        <section style={{ marginBottom: '2.5rem' }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+            Compare Single Body and Dual Body terrazzo
+          </h2>
+          <div className={styles.comparison}>
+            <article>
+              <h3><Link href="/collections/single-body-tiles">Single Body Tiles</Link></h3>
+              <p>Explore designs with geometric marble inlays. <Link href="/products/black-cadence">Black Cadence</Link> pairs white marble inlays with a charcoal base.</p>
+              <p><strong>Black Cadence sizes</strong><br />30×30, 30×60, 60×60 and 60×120 cm</p>
+            </article>
+            <article>
+              <h3><Link href="/collections/dual-body-tiles">Dual Body Tiles</Link></h3>
+              <p>Explore hydraulically pressed chip patterns. <Link href="/products/noir-veil">Noir Veil</Link> combines a white base with scattered black chips.</p>
+              <p><strong>Noir Veil size</strong><br />45×45 cm</p>
+            </article>
+          </div>
+          <p>Sizes vary by design. Open the product page to see its listed sizes and request a sample to check the finish in person.</p>
+        </section>
+
+        <section style={{ marginBottom: '2.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.6rem' }}>Terrazzo Tile Samples Nationwide</h2>
             <p style={{ lineHeight: 1.7, color: '#444' }}>
-              Request physical terrazzo tile samples via our <Link href="/contact" style={{ color: '#8a6d3b' }}>contact page</Link> or
-              preview textures first in our <Link href="/room-visualizer" style={{ color: '#8a6d3b' }}>terrazzo room visualizer</Link>.
+              We dispatch samples and crated tile orders across Pakistan, including Karachi, Islamabad, Rawalpindi,
+              Faisalabad and Multan. Share your city when enquiring to confirm freight and timing. You can also{' '}
+              <Link href="/room-visualizer" style={{ color: '#86181b', textDecoration: 'underline' }}>preview a tile in your room</Link>.
             </p>
           </div>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e5e5e5' }}>
@@ -153,28 +146,7 @@ export default async function TerrazzoTilesPakistanPage() {
           </div>
         </section>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-          <Link
-            href="/contact"
-            style={{ background: '#111', color: '#fff', padding: '0.9rem 1.6rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            Request terrazzo tile samples
-          </Link>
-          <a
-            href="https://wa.me/923164934687"
-            target="_blank"
-            rel="noreferrer"
-            style={{ background: '#25D366', color: '#fff', padding: '0.9rem 1.6rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            WhatsApp +92 316 4934687
-          </a>
-          <Link
-            href="/collections"
-            style={{ background: '#fff', color: '#111', border: '1px solid #ccc', padding: '0.9rem 1.6rem', borderRadius: '6px', fontWeight: 600, textDecoration: 'none' }}
-          >
-            Browse terrazzo tile collections
-          </Link>
-        </div>
+        <TerrazzoActions location="Pakistan" />
       </main>
     </div>
   );
